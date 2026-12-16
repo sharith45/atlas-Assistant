@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-label="Un contacto llama por WhatsApp. Atlas descuelga y conversa en voz alta, en tiempo real, y después te pasa el recado.">
+  <style>
+    text { font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+    .titulo { fill: #f3f0ff; font-size: 17px; font-weight: 600; }
+    .sub { fill: #9ca3af; font-size: 13px; }
+    .caja { fill: #1b1730; stroke: #3b3360; stroke-width: 1.5; }
+    .etq { fill: #e5e7eb; font-size: 15px; font-weight: 600; text-anchor: middle; }
+    .mini { fill: #9ca3af; font-size: 11.5px; text-anchor: middle; }
+    .tel { transform-box: fill-box; transform-origin: center; animation: suena 10s infinite; }
+    .ondas { opacity: 0; animation: ondas 10s infinite; }
+    .linea { stroke: #22c55e; stroke-width: 3; fill: none; stroke-dasharray: 220; stroke-dashoffset: 220; animation: linea 10s infinite; }
+    .b { fill: #a78bfa; transform-box: fill-box; transform-origin: center; animation: voz 10s infinite; }
+    .b2 { animation-delay: -0.15s; } .b3 { animation-delay: -0.3s; } .b4 { animation-delay: -0.45s; } .b5 { animation-delay: -0.6s; }
+    .dice1 { opacity: 0; animation: dice1 10s infinite; }
+    .dice2 { opacity: 0; animation: dice2 10s infinite; }
+    .recado { opacity: 0; animation: recado 10s infinite; }
+    .paso { fill: #c4b5fd; font-size: 13.5px; font-weight: 600; text-anchor: middle; opacity: 0; }
+    .p1 { animation: p1 10s infinite; } .p2 { animation: p2 10s infinite; } .p3 { animation: p3 10s infinite; }
+    @keyframes suena {
+      0% { transform: rotate(0); } 2% { transform: rotate(-12deg); } 4% { transform: rotate(12deg); }
+      6% { transform: rotate(-12deg); } 8% { transform: rotate(12deg); } 10% { transform: rotate(0); }
+      12% { transform: rotate(-12deg); } 14% { transform: rotate(12deg); } 16% { transform: rotate(-12deg); }
+      18% { transform: rotate(12deg); } 20%, 100% { transform: rotate(0); }
+    }
+    @keyframes ondas { 0% { opacity: 0; } 2%, 20% { opacity: 1; } 23%, 100% { opacity: 0; } }
+    @keyframes linea { 0%, 22% { stroke-dashoffset: 220; } 28%, 66% { stroke-dashoffset: 0; } 70%, 100% { stroke-dashoffset: 220; } }
+    @keyframes voz {
+      0%, 28% { transform: scaleY(0.2); }
+      30% { transform: scaleY(1); } 32% { transform: scaleY(0.4); } 34% { transform: scaleY(0.9); }
+      36% { transform: scaleY(0.3); } 38% { transform: scaleY(1); } 40% { transform: scaleY(0.5); }
+      42% { transform: scaleY(0.2); } 47% { transform: scaleY(0.2); }
+      49% { transform: scaleY(0.8); } 51% { transform: scaleY(0.3); } 53% { transform: scaleY(1); }
+      55% { transform: scaleY(0.4); } 57% { transform: scaleY(0.9); } 59% { transform: scaleY(0.3); }
+      61%, 100% { transform: scaleY(0.2); }
+    }
+    @keyframes dice1 { 0%, 28% { opacity: 0; } 30%, 44% { opacity: 1; } 47%, 100% { opacity: 0; } }
+    @keyframes dice2 { 0%, 46% { opacity: 0; } 49%, 64% { opacity: 1; } 67%, 100% { opacity: 0; } }
+    @keyframes recado { 0%, 70% { opacity: 0; } 74%, 96% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes p1 { 0%, 1% { opacity: 0; } 3%, 22% { opacity: 1; } 25%, 100% { opacity: 0; } }
+    @keyframes p2 { 0%, 25% { opacity: 0; } 28%, 66% { opacity: 1; } 69%, 100% { opacity: 0; } }
+    @keyframes p3 { 0%, 69% { opacity: 0; } 72%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  </style>
+  <defs>
+    <radialGradient id="orbe" cx="40%" cy="35%">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="45%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="298" rx="16" fill="#0f0d1a" stroke="#2a2540"/>
+  <text x="32" y="40" class="titulo">Contesta el teléfono</text>
+  <text x="32" y="62" class="sub">No es un bot que escribe: cuando alguien te llama por WhatsApp, Atlas descuelga y conversa en voz alta.</text>
+
+  <!-- Quien llama -->
+  <rect class="caja" x="30" y="95" width="160" height="130" rx="14"/>
+  <g class="tel">
+    <rect x="93" y="110" width="34" height="56" rx="6" fill="none" stroke="#22c55e" stroke-width="2"/>
+    <circle cx="110" cy="159" r="2.5" fill="#22c55e"/>
+  </g>
+  <g class="ondas" stroke="#22c55e" stroke-width="2" fill="none">
+    <path d="M140,125 Q150,138 140,151"/><path d="M148,119 Q162,138 148,157"/>
+    <path d="M80,125 Q70,138 80,151"/><path d="M72,119 Q58,138 72,157"/>
+  </g>
+  <text x="110" y="196" class="etq">Ana</text>
+  <text x="110" y="213" class="mini">te llama por WhatsApp</text>
+
+  <!-- La llamada -->
+  <path class="linea" d="M190,160 L370,160"/>
+
+  <!-- Atlas -->
+  <circle cx="430" cy="150" r="42" fill="url(#orbe)"/>
+  <g transform="translate(406,196)">
+    <rect class="b"    x="0"  y="0" width="6" height="22" rx="3"/>
+    <rect class="b b2" x="10" y="0" width="6" height="22" rx="3"/>
+    <rect class="b b3" x="20" y="0" width="6" height="22" rx="3"/>
+    <rect class="b b4" x="30" y="0" width="6" height="22" rx="3"/>
+    <rect class="b b5" x="40" y="0" width="6" height="22" rx="3"/>
+  </g>
+  <text x="430" y="238" class="mini">Atlas</text>
+
+  <g class="dice1">
+    <rect x="230" y="78" width="230" height="26" rx="13" fill="#2e1065" stroke="#6d28d9"/>
+    <text x="345" y="96" fill="#ede9fe" font-size="12" text-anchor="middle">«Hola, Ana. Ahora no puede, ¿le digo algo?»</text>
+  </g>
+  <g class="dice2">
+    <rect x="210" y="78" width="230" height="26" rx="13" fill="#052e16" stroke="#15803d"/>
+    <text x="325" y="96" fill="#dcfce7" font-size="12" text-anchor="middle">«Que si mañana a las 4 sigue en pie»</text>
+  </g>
+
+  <!-- Tú -->
+  <rect class="caja" x="630" y="95" width="160" height="130" rx="14"/>
+  <rect x="693" y="110" width="34" height="56" rx="6" fill="none" stroke="#a78bfa" stroke-width="2"/>
+  <circle cx="710" cy="159" r="2.5" fill="#a78bfa"/>
+  <text x="710" y="196" class="etq">Tú</text>
+  <text x="710" y="213" class="mini">sigues a lo tuyo</text>
+  <g class="recado">
+    <path d="M490,150 L620,150" stroke="#a78bfa" stroke-width="2" stroke-dasharray="4 5"/>
+    <rect x="560" y="236" width="250" height="40" rx="10" fill="#2e1065" stroke="#6d28d9"/>
+    <text x="685" y="252" fill="#ede9fe" font-size="11.5" font-weight="600" text-anchor="middle">Recado de Ana</text>
+    <text x="685" y="268" fill="#ddd6fe" font-size="11.5" text-anchor="middle">pregunta si mañana a las 4 sigue en pie</text>
+  </g>
+
+  <text x="300" y="268" class="paso p1">1 · Suena el teléfono</text>
+  <text x="300" y="268" class="paso p2">2 · Atlas descuelga y conversa, en tiempo real</text>
+  <text x="300" y="268" class="paso p3">3 · Te pasa el recado, corto</text>
+</svg>

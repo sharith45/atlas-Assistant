@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="820" height="400" role="img" aria-label="Las decisiones pequeñas de Atlas las toma System One (jev), de TypeSafe: recibe la situación y devuelve una decisión tipada con su probabilidad en milisegundos. Decide qué recuerdos traer, qué tipo de búsqueda hacer, cuál es el elemento de la pantalla y a qué contacto te refieres.">
+  <style>
+    text { font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+    .titulo { fill: #f3f0ff; font-size: 17px; font-weight: 600; }
+    .sub { fill: #9ca3af; font-size: 13px; }
+    .cab { fill: #9ca3af; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; }
+    .quien { fill: #a78bfa; font-size: 11.5px; font-weight: 600; text-anchor: middle; }
+    .dice { fill: #ede9fe; font-size: 13px; text-anchor: middle; }
+    .op { fill: #d1d5db; font-size: 12px; }
+    .val { fill: #9ca3af; font-size: 12px; text-anchor: end; font-variant-numeric: tabular-nums; }
+    .gana { fill: #dcfce7; font-weight: 600; }
+    .riel { fill: #221d3a; }
+    .barra { fill: #4c4380; transform-origin: 632px 0; transform: scaleX(0); }
+    .bg { fill: #22c55e; }
+    .fase { opacity: 0; }
+    .f1 { animation: f1 12s infinite; } .f2 { animation: f2 12s infinite; }
+    .f3 { animation: f3 12s infinite; } .f4 { animation: f4 12s infinite; }
+    .f1 .barra { animation: c1 12s infinite; } .f2 .barra { animation: c2 12s infinite; }
+    .f3 .barra { animation: c3 12s infinite; } .f4 .barra { animation: c4 12s infinite; }
+    .destello { fill: #a78bfa; opacity: 0; transform-box: fill-box; transform-origin: center; animation: destello 3s infinite; }
+    .ms { opacity: 0.35; animation: ms 3s infinite; }
+    .rapida { fill: #22c55e; transform-origin: 250px 0; transform: scaleX(0); animation: rapida 3s infinite; }
+    .lenta { fill: #6d6890; transform-origin: 250px 0; transform: scaleX(0); animation: lenta 3s linear infinite; }
+    @keyframes f1 { 0%, 1% { opacity: 0; } 3%, 22% { opacity: 1; } 24.5%, 100% { opacity: 0; } }
+    @keyframes f2 { 0%, 25.5% { opacity: 0; } 28%, 47% { opacity: 1; } 49.5%, 100% { opacity: 0; } }
+    @keyframes f3 { 0%, 50.5% { opacity: 0; } 53%, 72% { opacity: 1; } 74.5%, 100% { opacity: 0; } }
+    @keyframes f4 { 0%, 75.5% { opacity: 0; } 78%, 97% { opacity: 1; } 99.5%, 100% { opacity: 0; } }
+    @keyframes c1 { 0%, 6% { transform: scaleX(0); } 9%, 24% { transform: scaleX(1); } 24.6%, 100% { transform: scaleX(0); } }
+    @keyframes c2 { 0%, 31% { transform: scaleX(0); } 34%, 49% { transform: scaleX(1); } 49.6%, 100% { transform: scaleX(0); } }
+    @keyframes c3 { 0%, 56% { transform: scaleX(0); } 59%, 74% { transform: scaleX(1); } 74.6%, 100% { transform: scaleX(0); } }
+    @keyframes c4 { 0%, 81% { transform: scaleX(0); } 84%, 99% { transform: scaleX(1); } 99.6%, 100% { transform: scaleX(0); } }
+    @keyframes destello { 0%, 14% { opacity: 0; transform: scale(0.8); } 20% { opacity: 0.45; transform: scale(1.15); } 34%, 100% { opacity: 0; transform: scale(1.3); } }
+    @keyframes ms { 0%, 16% { opacity: 0.35; } 22%, 80% { opacity: 1; } 95%, 100% { opacity: 0.35; } }
+    @keyframes rapida { 0%, 12% { transform: scaleX(0); } 18%, 94% { transform: scaleX(1); } 98%, 100% { transform: scaleX(0); } }
+    @keyframes lenta { 0%, 12% { transform: scaleX(0); } 94% { transform: scaleX(1); } 98%, 100% { transform: scaleX(0); } }
+    .viaja { opacity: 0; animation: viaja 3s linear infinite; }
+    @keyframes viaja {
+      0%, 6% { opacity: 0; transform: translate(272px, 186px); }
+      8% { opacity: 1; transform: translate(280px, 186px); }
+      21% { opacity: 1; transform: translate(515px, 186px); }
+      24%, 100% { opacity: 0; transform: translate(522px, 186px); }
+    }
+  </style>
+  <defs>
+    <radialGradient id="chispa">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#ddd6fe"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nucleo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="398" rx="16" fill="#0f0d1a" stroke="#2a2540"/>
+  <text x="32" y="40" class="titulo">Decide en milisegundos</text>
+  <text x="32" y="62" class="sub">Las decisiones pequeñas no las toma un modelo que conversa: las toma System One (jev), de TypeSafe.</text>
+
+  <text x="32" y="100" class="cab">LA SITUACIÓN</text>
+  <text x="530" y="100" class="cab">LA DECISIÓN, CON SU PROBABILIDAD</text>
+
+  <!-- La situación que llega -->
+  <rect x="32" y="116" width="240" height="140" rx="14" fill="#1b1730" stroke="#3b3360" stroke-width="1.5"/>
+  <g class="fase f1"><text x="152" y="150" class="quien">Córtex de memoria</text>
+    <text x="152" y="184" class="dice">«¿Qué recuerdos traigo</text><text x="152" y="204" class="dice">para esta pregunta?»</text></g>
+  <g class="fase f2"><text x="152" y="150" class="quien">Córtex de búsqueda</text>
+    <text x="152" y="184" class="dice">«¿Qué tipo de búsqueda</text><text x="152" y="204" class="dice">pide esta consulta?»</text></g>
+  <g class="fase f3"><text x="152" y="150" class="quien">Manos del escritorio</text>
+    <text x="152" y="184" class="dice">«De todo lo que hay en pantalla,</text><text x="152" y="204" class="dice">¿cuál es el botón Enviar?»</text></g>
+  <g class="fase f4"><text x="152" y="150" class="quien">Agenda de WhatsApp</text>
+    <text x="152" y="184" class="dice">«Dijo "dile a Laura".</text><text x="152" y="204" class="dice">¿Qué Laura es?»</text></g>
+  <text x="152" y="240" fill="#6d6890" font-size="11" text-anchor="middle">hasta 255 opciones a la vez</text>
+
+  <!-- El viaje -->
+  <path d="M272,186 L330,186 M470,186 L522,186" stroke="#3b3360" stroke-width="2" stroke-dasharray="4 5"/>
+  <circle class="viaja" r="9" fill="url(#chispa)"/>
+
+  <!-- jev -->
+  <circle class="destello" cx="400" cy="186" r="62"/>
+  <path d="M400,126 L452,156 L452,216 L400,246 L348,216 L348,156 z" fill="url(#nucleo)" stroke="#a78bfa" stroke-width="2"/>
+  <text x="400" y="182" fill="#f5f3ff" font-size="24" font-weight="700" text-anchor="middle">jev</text>
+  <text x="400" y="202" fill="#ddd6fe" font-size="10.5" text-anchor="middle">System One</text>
+  <text class="ms" x="400" y="270" fill="#86efac" font-size="13" font-weight="600" text-anchor="middle">≈ 100 ms</text>
+
+  <!-- La decisión -->
+  <rect x="530" y="116" width="264" height="140" rx="14" fill="#1b1730" stroke="#3b3360" stroke-width="1.5"/>
+  <g class="fase f1">
+    <text x="546" y="150" class="op gana">Laura</text><rect class="riel" x="632" y="141" width="110" height="10" rx="5"/><rect class="barra bg" x="632" y="141" width="107" height="10" rx="5"/><text x="782" y="150" class="val gana">0,97</text>
+    <text x="546" y="186" class="op gana">Cumpleaños</text><rect class="riel" x="632" y="177" width="110" height="10" rx="5"/><rect class="barra bg" x="632" y="177" width="103" height="10" rx="5"/><text x="782" y="186" class="val gana">0,94</text>
+    <text x="546" y="222" class="op">Facturas</text><rect class="riel" x="632" y="213" width="110" height="10" rx="5"/><rect class="barra" x="632" y="213" width="5" height="10" rx="5"/><text x="782" y="222" class="val">0,04</text>
+  </g>
+  <g class="fase f2">
+    <text x="546" y="150" class="op gana">Dato corto</text><rect class="riel" x="632" y="141" width="110" height="10" rx="5"/><rect class="barra bg" x="632" y="141" width="100" height="10" rx="5"/><text x="782" y="150" class="val gana">0,91</text>
+    <text x="546" y="186" class="op">Mapa</text><rect class="riel" x="632" y="177" width="110" height="10" rx="5"/><rect class="barra" x="632" y="177" width="6" height="10" rx="5"/><text x="782" y="186" class="val">0,05</text>
+    <text x="546" y="222" class="op">Comparativa</text><rect class="riel" x="632" y="213" width="110" height="10" rx="5"/><rect class="barra" x="632" y="213" width="5" height="10" rx="5"/><text x="782" y="222" class="val">0,04</text>
+  </g>
+  <g class="fase f3">
+    <text x="546" y="150" class="op gana">«Enviar»</text><rect class="riel" x="632" y="141" width="110" height="10" rx="5"/><rect class="barra bg" x="632" y="141" width="109" height="10" rx="5"/><text x="782" y="150" class="val gana">0,99</text>
+    <text x="546" y="186" class="op">«Adjuntar»</text><rect class="riel" x="632" y="177" width="110" height="10" rx="5"/><rect class="barra" x="632" y="177" width="4" height="10" rx="5"/><text x="782" y="186" class="val">0,01</text>
+    <text x="546" y="222" class="op">«Emoji»</text><rect class="riel" x="632" y="213" width="110" height="10" rx="5"/><rect class="barra" x="632" y="213" width="3" height="10" rx="5"/><text x="782" y="222" class="val">0,00</text>
+  </g>
+  <g class="fase f4">
+    <text x="546" y="150" class="op gana">Laura Gómez</text><rect class="riel" x="632" y="141" width="110" height="10" rx="5"/><rect class="barra bg" x="632" y="141" width="105" height="10" rx="5"/><text x="782" y="150" class="val gana">0,95</text>
+    <text x="546" y="186" class="op">Laura (gym)</text><rect class="riel" x="632" y="177" width="110" height="10" rx="5"/><rect class="barra" x="632" y="177" width="5" height="10" rx="5"/><text x="782" y="186" class="val">0,04</text>
+    <text x="546" y="222" class="op">Ninguna</text><rect class="riel" x="632" y="213" width="110" height="10" rx="5"/><rect class="barra" x="632" y="213" width="3" height="10" rx="5"/><text x="782" y="222" class="val">0,01</text>
+  </g>
+  <text x="662" y="246" fill="#6d6890" font-size="10.5" text-anchor="middle">valores de ejemplo</text>
+
+  <!-- Cuánto tarda cada uno -->
+  <path d="M32,296 L788,296" stroke="#2a2540"/>
+  <text x="32" y="326" fill="#e5e7eb" font-size="13" font-weight="600">jev</text>
+  <rect class="riel" x="250" y="316" width="330" height="12" rx="6"/>
+  <rect class="rapida" x="250" y="316" width="14" height="12" rx="6"/>
+  <text x="596" y="327" fill="#86efac" font-size="12.5" font-weight="600">70–500 ms</text>
+  <text x="32" y="358" fill="#e5e7eb" font-size="13" font-weight="600">Un modelo que conversa</text>
+  <rect class="riel" x="250" y="348" width="330" height="12" rx="6"/>
+  <rect class="lenta" x="250" y="348" width="330" height="12" rx="6"/>
+  <text x="596" y="359" fill="#9ca3af" font-size="12.5">segundos</text>
+  <text x="32" y="384" fill="#6d6890" font-size="11">Tiempos de punta a punta publicados por TypeSafe. Si jev no contesta, decide el modelo de chat, y Atlas lo dice.</text>
+</svg>

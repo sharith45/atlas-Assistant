@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" role="img" aria-label="Para manejar un programa, Atlas elige el camino más fino que sirva: un canal directo para las apps hechas con Chromium, Office por dentro, accesibilidad para cualquier otro programa y, solo si hace falta y con tu permiso, ratón y teclado.">
+  <style>
+    text { font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+    .titulo { fill: #f3f0ff; font-size: 17px; font-weight: 600; }
+    .sub { fill: #9ca3af; font-size: 13px; }
+    .cab { fill: #9ca3af; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; }
+    .via rect { fill: #1b1730; stroke: #3b3360; stroke-width: 1.5; }
+    .via .num { fill: #6d6890; font-size: 22px; font-weight: 700; text-anchor: middle; }
+    .via .nom { fill: #e5e7eb; font-size: 14.5px; font-weight: 600; }
+    .via .que { fill: #9ca3af; font-size: 11.5px; }
+    .luz { fill: none; stroke: #a78bfa; stroke-width: 2.5; opacity: 0; }
+    .luz4 { stroke: #f59e0b; }
+    .f1 { animation: f1 16s infinite; } .f2 { animation: f2 16s infinite; }
+    .f3 { animation: f3 16s infinite; } .f4 { animation: f4 16s infinite; }
+    .orden, .hecho { opacity: 0; }
+    .flecha { stroke: #4c4380; stroke-width: 2; fill: none; marker-end: url(#punta); }
+    .celda { fill: #22c55e; opacity: 0; animation: celda 16s infinite; }
+    .permiso { opacity: 0; animation: permiso 16s infinite; }
+    .trazo { stroke: #f59e0b; stroke-width: 3; fill: none; stroke-linecap: round; stroke-dasharray: 120; stroke-dashoffset: 120; animation: trazo 16s infinite; }
+    @keyframes f1 { 0%, 1% { opacity: 0; } 3%, 22% { opacity: 1; } 24.5%, 100% { opacity: 0; } }
+    @keyframes f2 { 0%, 25.5% { opacity: 0; } 28%, 47% { opacity: 1; } 49.5%, 100% { opacity: 0; } }
+    @keyframes f3 { 0%, 50.5% { opacity: 0; } 53%, 72% { opacity: 1; } 74.5%, 100% { opacity: 0; } }
+    @keyframes f4 { 0%, 75.5% { opacity: 0; } 78%, 97% { opacity: 1; } 99.5%, 100% { opacity: 0; } }
+    @keyframes celda { 0%, 33% { opacity: 0; } 36%, 47% { opacity: 1; } 49.5%, 100% { opacity: 0; } }
+    @keyframes permiso { 0%, 78% { opacity: 0; } 80%, 86% { opacity: 1; } 88%, 100% { opacity: 0; } }
+    @keyframes trazo { 0%, 88% { stroke-dashoffset: 120; } 95%, 97% { stroke-dashoffset: 0; } 99.5%, 100% { stroke-dashoffset: 120; } }
+  </style>
+  <defs>
+    <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4c4380"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="378" rx="16" fill="#0f0d1a" stroke="#2a2540"/>
+  <text x="32" y="40" class="titulo">Maneja tus programas, del camino más fino al más bruto</text>
+  <text x="32" y="62" class="sub">Para cada orden elige la vía que menos te molesta. Tu ventana activa y tu ratón siguen siendo tuyos.</text>
+
+  <text x="32" y="98" class="cab">LO QUE LE PIDES</text>
+  <text x="300" y="98" class="cab">EL CAMINO QUE ELIGE</text>
+  <text x="634" y="98" class="cab">LO QUE PASA</text>
+
+  <!-- Lo que le pides -->
+  <g class="orden f1"><rect x="32" y="112" width="220" height="44" rx="12" fill="#2e1065" stroke="#6d28d9"/>
+    <text x="142" y="131" fill="#ede9fe" font-size="12" text-anchor="middle">«responde en el chat</text><text x="142" y="147" fill="#ede9fe" font-size="12" text-anchor="middle">que ya voy»</text></g>
+  <g class="orden f2"><rect x="32" y="176" width="220" height="44" rx="12" fill="#2e1065" stroke="#6d28d9"/>
+    <text x="142" y="195" fill="#ede9fe" font-size="12" text-anchor="middle">«pon el total de ventas</text><text x="142" y="211" fill="#ede9fe" font-size="12" text-anchor="middle">en la celda B7»</text></g>
+  <g class="orden f3"><rect x="32" y="240" width="220" height="44" rx="12" fill="#2e1065" stroke="#6d28d9"/>
+    <text x="142" y="259" fill="#ede9fe" font-size="12" text-anchor="middle">«pulsa Guardar en el</text><text x="142" y="275" fill="#ede9fe" font-size="12" text-anchor="middle">programa de contabilidad»</text></g>
+  <g class="orden f4"><rect x="32" y="304" width="220" height="44" rx="12" fill="#2e1065" stroke="#6d28d9"/>
+    <text x="142" y="323" fill="#ede9fe" font-size="12" text-anchor="middle">«dibuja una línea</text><text x="142" y="339" fill="#ede9fe" font-size="12" text-anchor="middle">en Paint»</text></g>
+
+  <g class="f1"><path class="flecha" d="M256,134 L292,134"/></g>
+  <g class="f2"><path class="flecha" d="M256,198 L292,198"/></g>
+  <g class="f3"><path class="flecha" d="M256,262 L292,262"/></g>
+  <g class="f4"><path class="flecha" d="M256,326 L292,326"/></g>
+
+  <!-- Los cuatro caminos -->
+  <g class="via"><rect x="300" y="108" width="300" height="52" rx="12"/>
+    <text class="num" x="326" y="142">1</text><text class="nom" x="352" y="130">Canal directo</text><text class="que" x="352" y="148">las apps hechas con Chromium</text></g>
+  <g class="via"><rect x="300" y="172" width="300" height="52" rx="12"/>
+    <text class="num" x="326" y="206">2</text><text class="nom" x="352" y="194">Office por dentro</text><text class="que" x="352" y="212">Word, Excel y PowerPoint, sin ratón</text></g>
+  <g class="via"><rect x="300" y="236" width="300" height="52" rx="12"/>
+    <text class="num" x="326" y="270">3</text><text class="nom" x="352" y="258">Accesibilidad</text><text class="que" x="352" y="276">cualquier otro programa, sin quitarte el foco</text></g>
+  <g class="via"><rect x="300" y="300" width="300" height="52" rx="12"/>
+    <text class="num" x="326" y="334">4</text><text class="nom" x="352" y="322">Ratón y teclado de verdad</text><text class="que" x="352" y="340">solo si hace falta, y con tu permiso</text></g>
+
+  <rect class="luz f1" x="297" y="105" width="306" height="58" rx="14"/>
+  <rect class="luz f2" x="297" y="169" width="306" height="58" rx="14"/>
+  <rect class="luz f3" x="297" y="233" width="306" height="58" rx="14"/>
+  <rect class="luz luz4 f4" x="297" y="297" width="306" height="58" rx="14"/>
+
+  <g class="f1"><path class="flecha" d="M604,134 L626,134"/></g>
+  <g class="f2"><path class="flecha" d="M604,198 L626,198"/></g>
+  <g class="f3"><path class="flecha" d="M604,262 L626,262"/></g>
+  <g class="f4"><path class="flecha" d="M604,326 L626,326"/></g>
+
+  <!-- Lo que pasa -->
+  <g class="hecho f1"><rect x="634" y="112" width="160" height="44" rx="12" fill="#052e16" stroke="#15803d"/>
+    <text x="714" y="131" fill="#dcfce7" font-size="12" font-weight="600" text-anchor="middle">✓ mensaje enviado</text><text x="714" y="147" fill="#86efac" font-size="11" text-anchor="middle">la ventana ni se movió</text></g>
+
+  <g class="hecho f2">
+    <rect x="634" y="172" width="160" height="52" rx="10" fill="#1b1730" stroke="#3b3360"/>
+    <path d="M634,190 L794,190 M634,207 L794,207 M674,172 L674,224 M734,172 L734,224" stroke="#3b3360" stroke-width="1"/>
+    <text x="654" y="185" fill="#6d6890" font-size="10" text-anchor="middle">6</text><text x="654" y="202" fill="#6d6890" font-size="10" text-anchor="middle">7</text><text x="654" y="219" fill="#6d6890" font-size="10" text-anchor="middle">8</text>
+    <text x="704" y="185" fill="#9ca3af" font-size="10" text-anchor="middle">Total</text>
+  </g>
+  <g class="celda"><rect x="675" y="191" width="58" height="15" fill="#14532d" opacity="0.9"/><text x="704" y="202" fill="#dcfce7" font-size="10.5" font-weight="600" text-anchor="middle">1.250</text></g>
+
+  <g class="hecho f3"><rect x="634" y="240" width="160" height="44" rx="12" fill="#052e16" stroke="#15803d"/>
+    <text x="714" y="259" fill="#dcfce7" font-size="12" font-weight="600" text-anchor="middle">✓ guardado</text><text x="714" y="275" fill="#86efac" font-size="11" text-anchor="middle">tú seguías escribiendo</text></g>
+
+  <g class="permiso"><rect x="634" y="304" width="160" height="44" rx="12" fill="#451a03" stroke="#f59e0b"/>
+    <text x="714" y="323" fill="#fde68a" font-size="12" font-weight="600" text-anchor="middle">¿Me dejas el ratón</text><text x="714" y="339" fill="#fde68a" font-size="12" font-weight="600" text-anchor="middle">un momento?</text></g>
+  <path class="trazo" d="M660,338 C690,300 730,350 770,314"/>
+</svg>

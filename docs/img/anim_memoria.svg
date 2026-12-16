@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="La memoria como una red: una pregunta entra, la activación recorre los recuerdos enlazados, se encienden solo los que tienen que ver y esos entran en la conversación. Cuatro como mucho.">
+  <style>
+    text { font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+    .titulo { fill: #f3f0ff; font-size: 17px; font-weight: 600; }
+    .sub { fill: #9ca3af; font-size: 13px; }
+    .sinapsis { stroke: #2b2547; stroke-width: 1.4; fill: none; }
+    .via { stroke: #a78bfa; stroke-width: 2.4; fill: none; opacity: 0; stroke-linecap: round; }
+    .v1 { animation: via1 12s infinite; } .v2 { animation: via2 12s infinite; } .v3 { animation: via3 12s infinite; }
+    .neurona { fill: #1f1a36; stroke: #453c70; stroke-width: 1.5; }
+    .nombre { fill: #7c7896; font-size: 11.5px; text-anchor: middle; paint-order: stroke; stroke: #0f0d1a; stroke-width: 4px; stroke-linejoin: round; }
+    .latido { transform-box: fill-box; transform-origin: center; animation: latido 4s ease-in-out infinite; }
+    .l2 { animation-delay: -1.3s; } .l3 { animation-delay: -2.6s; }
+    .halo { fill: #8b5cf6; opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .nucleo { fill: #1f1a36; stroke: #453c70; stroke-width: 1.5; }
+    .n1 .halo { animation: halo1 12s infinite; } .n1 .nucleo { animation: nuc1 12s infinite; } .n1 text { animation: txt1 12s infinite; }
+    .n2 .halo { animation: halo2 12s infinite; } .n2 .nucleo { animation: nuc2 12s infinite; } .n2 text { animation: txt2 12s infinite; }
+    .n3 .halo { animation: halo3 12s infinite; } .n3 .nucleo { animation: nuc3 12s infinite; } .n3 text { animation: txt3 12s infinite; }
+    .debil { fill: #f59e0b; opacity: 0; }
+    .d1 { animation: debil1 12s infinite; } .d2 { animation: debil2 12s infinite; }
+    .pregunta { opacity: 0; animation: pregunta 12s infinite; }
+    .salida { stroke: #8b5cf6; stroke-width: 1.6; fill: none; stroke-dasharray: 4 5; opacity: 0; animation: salida 12s infinite; }
+    .recuerdo { opacity: 0; }
+    .r1 { animation: rec1 12s infinite; } .r2 { animation: rec2 12s infinite; } .r3 { animation: rec3 12s infinite; }
+    .tope { opacity: 0; animation: rec3 12s infinite; }
+    .paso { fill: #c4b5fd; font-size: 13.5px; font-weight: 600; text-anchor: middle; opacity: 0; }
+    .p1 { animation: p1 12s infinite; } .p2 { animation: p2 12s infinite; } .p3 { animation: p3 12s infinite; }
+
+    @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+    @keyframes pregunta { 0%, 2% { opacity: 0; } 5%, 95% { opacity: 1; } 100% { opacity: 0; } }
+
+    @keyframes via1 { 0%, 9% { opacity: 0; } 17%, 93% { opacity: 0.9; } 98%, 100% { opacity: 0; } }
+    @keyframes via2 { 0%, 19% { opacity: 0; } 27%, 93% { opacity: 0.9; } 98%, 100% { opacity: 0; } }
+    @keyframes via3 { 0%, 29% { opacity: 0; } 37%, 93% { opacity: 0.9; } 98%, 100% { opacity: 0; } }
+
+    @keyframes halo1 { 0%, 16% { opacity: 0; transform: scale(0.5); } 19% { opacity: 0.55; transform: scale(1.25); } 24%, 93% { opacity: 0.28; transform: scale(1); } 98%, 100% { opacity: 0; } }
+    @keyframes halo2 { 0%, 26% { opacity: 0; transform: scale(0.5); } 29% { opacity: 0.55; transform: scale(1.25); } 34%, 93% { opacity: 0.28; transform: scale(1); } 98%, 100% { opacity: 0; } }
+    @keyframes halo3 { 0%, 36% { opacity: 0; transform: scale(0.5); } 39% { opacity: 0.55; transform: scale(1.25); } 44%, 93% { opacity: 0.28; transform: scale(1); } 98%, 100% { opacity: 0; } }
+    @keyframes nuc1 { 0%, 16% { fill: #1f1a36; stroke: #453c70; } 19%, 93% { fill: #c4b5fd; stroke: #f5f3ff; } 98%, 100% { fill: #1f1a36; stroke: #453c70; } }
+    @keyframes nuc2 { 0%, 26% { fill: #1f1a36; stroke: #453c70; } 29%, 93% { fill: #c4b5fd; stroke: #f5f3ff; } 98%, 100% { fill: #1f1a36; stroke: #453c70; } }
+    @keyframes nuc3 { 0%, 36% { fill: #1f1a36; stroke: #453c70; } 39%, 93% { fill: #c4b5fd; stroke: #f5f3ff; } 98%, 100% { fill: #1f1a36; stroke: #453c70; } }
+    @keyframes txt1 { 0%, 16% { fill: #7c7896; } 19%, 93% { fill: #f5f3ff; } 98%, 100% { fill: #7c7896; } }
+    @keyframes txt2 { 0%, 26% { fill: #7c7896; } 29%, 93% { fill: #f5f3ff; } 98%, 100% { fill: #7c7896; } }
+    @keyframes txt3 { 0%, 36% { fill: #7c7896; } 39%, 93% { fill: #f5f3ff; } 98%, 100% { fill: #7c7896; } }
+
+    @keyframes debil1 { 0%, 20% { opacity: 0; } 23% { opacity: 0.55; } 30%, 100% { opacity: 0; } }
+    @keyframes debil2 { 0%, 30% { opacity: 0; } 33% { opacity: 0.55; } 40%, 100% { opacity: 0; } }
+
+    @keyframes salida { 0%, 46% { opacity: 0; } 52%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes rec1 { 0%, 52% { opacity: 0; } 56%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes rec2 { 0%, 55% { opacity: 0; } 59%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes rec3 { 0%, 58% { opacity: 0; } 62%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+    @keyframes p1 { 0%, 2% { opacity: 0; } 5%, 15% { opacity: 1; } 18%, 100% { opacity: 0; } }
+    @keyframes p2 { 0%, 17% { opacity: 0; } 20%, 46% { opacity: 1; } 49%, 100% { opacity: 0; } }
+    @keyframes p3 { 0%, 48% { opacity: 0; } 51%, 93% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    .viaja { opacity: 0; animation: viaja 12s linear infinite; }
+    @keyframes viaja {
+      0%, 9% { opacity: 0; transform: translate(150px, 106px); }
+      10% { opacity: 0; transform: translate(150px, 106px); }
+      11% { opacity: 1; transform: translate(151px, 111px); }
+      18%, 20% { opacity: 1; transform: translate(160px, 145px); }
+      28%, 30% { opacity: 1; transform: translate(232px, 208px); }
+      38% { opacity: 1; transform: translate(302px, 284px); }
+      41%, 100% { opacity: 0; transform: translate(302px, 284px); }
+    }
+  </style>
+  <defs>
+    <radialGradient id="chispa">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#ddd6fe"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="358" rx="16" fill="#0f0d1a" stroke="#2a2540"/>
+  <text x="32" y="40" class="titulo">Recuerda de verdad</text>
+  <text x="32" y="62" class="sub">Su memoria es una red de recuerdos enlazados. Una pregunta enciende solo los que tienen que ver.</text>
+
+  <g class="pregunta">
+    <rect x="32" y="80" width="300" height="26" rx="13" fill="#2e1065" stroke="#6d28d9"/>
+    <text x="182" y="98" fill="#ede9fe" font-size="12" text-anchor="middle">«¿Qué le regalo a Laura por su cumpleaños?»</text>
+  </g>
+
+  <!-- Sinapsis: los enlaces entre recuerdos -->
+  <g class="sinapsis">
+    <path d="M70,160 L160,145"/><path d="M160,145 L262,128"/><path d="M262,128 L372,150"/><path d="M372,150 L468,135"/>
+    <path d="M70,160 L112,222"/><path d="M160,145 L112,222"/><path d="M160,145 L232,208"/><path d="M262,128 L232,208"/>
+    <path d="M262,128 L340,222"/><path d="M372,150 L340,222"/><path d="M372,150 L452,212"/><path d="M468,135 L452,212"/>
+    <path d="M112,222 L72,286"/><path d="M112,222 L182,280"/><path d="M232,208 L182,280"/><path d="M232,208 L302,284"/>
+    <path d="M340,222 L302,284"/><path d="M340,222 L418,282"/><path d="M452,212 L418,282"/><path d="M232,208 L340,222"/>
+    <path d="M72,286 L182,280"/><path d="M182,280 L302,284"/><path d="M302,284 L418,282"/>
+  </g>
+
+  <!-- Las salidas van debajo de los recuerdos para no tapar sus nombres -->
+  <path class="salida" d="M172,150 C260,174 430,172 550,172"/>
+  <path class="salida" d="M244,206 C330,188 450,186 550,204"/>
+  <path class="salida" d="M314,282 C380,262 470,246 550,236"/>
+
+  <!-- El camino que se enciende -->
+  <path class="via v1" d="M150,106 L160,145"/>
+  <path class="via v2" d="M160,145 L232,208"/>
+  <path class="via v3" d="M232,208 L302,284"/>
+
+  <!-- Recuerdos que no se encienden -->
+  <g><circle class="neurona latido" cx="70" cy="160" r="8"/><text class="nombre" x="70" y="184">Trabajo</text></g>
+  <g><circle class="neurona latido l2" cx="262" cy="128" r="8"/><circle class="debil d1" cx="262" cy="128" r="8"/><text class="nombre" x="262" y="114">Viajes</text></g>
+  <g><circle class="neurona latido l3" cx="372" cy="150" r="8"/><text class="nombre" x="372" y="136">Proyecto</text></g>
+  <g><circle class="neurona latido" cx="468" cy="135" r="8"/><text class="nombre" x="468" y="121">Recetas</text></g>
+  <g><circle class="neurona latido l2" cx="112" cy="222" r="8"/><text class="nombre" x="84" y="246">Gimnasio</text></g>
+  <g><circle class="neurona latido l3" cx="340" cy="222" r="8"/><circle class="debil d2" cx="340" cy="222" r="8"/><text class="nombre" x="376" y="240">Facturas</text></g>
+  <g><circle class="neurona latido" cx="452" cy="212" r="8"/><text class="nombre" x="452" y="236">Médico</text></g>
+  <g><circle class="neurona latido l3" cx="72" cy="286" r="8"/><text class="nombre" x="72" y="310">Coche</text></g>
+  <g><circle class="neurona latido l2" cx="182" cy="280" r="8"/><text class="nombre" x="182" y="304">Música</text></g>
+  <g><circle class="neurona latido" cx="418" cy="282" r="8"/><text class="nombre" x="418" y="306">Series</text></g>
+
+  <!-- Recuerdos que se encienden -->
+  <g class="n1"><circle class="halo" cx="160" cy="145" r="22"/><circle class="nucleo" cx="160" cy="145" r="10"/><text class="nombre" x="118" y="140" font-weight="600">Laura</text></g>
+  <g class="n2"><circle class="halo" cx="232" cy="208" r="22"/><circle class="nucleo" cx="232" cy="208" r="10"/><text class="nombre" x="282" y="197" font-weight="600">Cumpleaños</text></g>
+  <g class="n3"><circle class="halo" cx="302" cy="284" r="22"/><circle class="nucleo" cx="302" cy="284" r="10"/><text class="nombre" x="302" y="318" font-weight="600">Sus gustos</text></g>
+
+  <!-- La activación que viaja -->
+  <circle class="viaja" r="9" fill="url(#chispa)"/>
+
+  <!-- Lo que entra en la conversación -->
+  <rect x="556" y="118" width="240" height="176" rx="14" fill="#1b1730" stroke="#3b3360" stroke-width="1.5"/>
+  <text x="676" y="143" fill="#e5e7eb" font-size="14" font-weight="600" text-anchor="middle">Entra en la conversación</text>
+  <g class="recuerdo r1"><rect x="576" y="158" width="200" height="26" rx="8" fill="#2e1065" stroke="#a78bfa"/><text x="676" y="175" fill="#f5f3ff" font-size="12" text-anchor="middle">Laura</text></g>
+  <g class="recuerdo r2"><rect x="576" y="190" width="200" height="26" rx="8" fill="#2e1065" stroke="#a78bfa"/><text x="676" y="207" fill="#f5f3ff" font-size="12" text-anchor="middle">Cumpleaños</text></g>
+  <g class="recuerdo r3"><rect x="576" y="222" width="200" height="26" rx="8" fill="#2e1065" stroke="#a78bfa"/><text x="676" y="239" fill="#f5f3ff" font-size="12" text-anchor="middle">Sus gustos</text></g>
+  <text class="tope" x="676" y="274" fill="#9ca3af" font-size="11.5" text-anchor="middle">cuatro como mucho · el resto no gasta nada</text>
+
+  <text x="410" y="342" class="paso p1">1 · Le preguntas algo</text>
+  <text x="410" y="342" class="paso p2">2 · La activación recorre la red: se enciende lo que tiene que ver</text>
+  <text x="410" y="342" class="paso p3">3 · Solo esos recuerdos entran en la conversación</text>
+</svg>

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" width="820" height="320" role="img" aria-label="Tu PC abre una conexión saliente hacia tu Atlas en el servidor. Le escribes desde la calle, la orden baja por ese mismo canal a tu PC, Atlas trabaja allí y te manda el resultado.">
+  <style>
+    text { font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+    .titulo { fill: #f3f0ff; font-size: 17px; font-weight: 600; }
+    .sub { fill: #9ca3af; font-size: 13px; }
+    .caja { fill: #1b1730; stroke: #3b3360; stroke-width: 1.5; }
+    .etq { fill: #e5e7eb; font-size: 15px; font-weight: 600; text-anchor: middle; }
+    .mini { fill: #9ca3af; font-size: 11.5px; text-anchor: middle; }
+    .canal { stroke: #8b5cf6; stroke-width: 3; fill: none; stroke-dasharray: 240; stroke-dashoffset: 240; animation: canal 12s infinite; }
+    .chat { stroke: #3b3360; stroke-width: 2; fill: none; stroke-dasharray: 4 6; }
+    .paso { fill: #c4b5fd; font-size: 13.5px; font-weight: 600; text-anchor: middle; opacity: 0; }
+    .p1 { animation: p1 12s infinite; } .p2 { animation: p2 12s infinite; }
+    .p3 { animation: p3 12s infinite; } .p4 { animation: p4 12s infinite; } .p5 { animation: p5 12s infinite; }
+    .burbuja { opacity: 0; animation: burbuja 12s infinite; }
+    .trabajo { opacity: 0; animation: trabajo 12s infinite; }
+    .pdf { opacity: 0; animation: pdf 12s infinite; }
+    .barra { fill: #22c55e; transform-origin: 0 0; animation: barra 12s infinite; }
+    @keyframes canal { 0% { stroke-dashoffset: 240; } 14%, 100% { stroke-dashoffset: 0; } }
+    @keyframes p1 { 0%, 1% { opacity: 0; } 3%, 17% { opacity: 1; } 20%, 100% { opacity: 0; } }
+    @keyframes p2 { 0%, 19% { opacity: 0; } 22%, 35% { opacity: 1; } 38%, 100% { opacity: 0; } }
+    @keyframes p3 { 0%, 37% { opacity: 0; } 40%, 52% { opacity: 1; } 55%, 100% { opacity: 0; } }
+    @keyframes p4 { 0%, 54% { opacity: 0; } 57%, 72% { opacity: 1; } 75%, 100% { opacity: 0; } }
+    @keyframes p5 { 0%, 74% { opacity: 0; } 77%, 96% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes burbuja { 0%, 19% { opacity: 0; } 22%, 96% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes trabajo { 0%, 54% { opacity: 0; } 57%, 96% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes pdf { 0%, 88% { opacity: 0; } 91%, 96% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes barra { 0%, 56% { transform: scaleX(0); } 72%, 100% { transform: scaleX(1); } }
+    .va { opacity: 0; animation: va 12s linear infinite; }
+    .vuelve { opacity: 0; animation: vuelve 12s linear infinite; }
+    @keyframes va {
+      0%, 20% { opacity: 0; transform: translate(180px, 165px); }
+      22% { opacity: 1; transform: translate(180px, 165px); }
+      33% { opacity: 1; transform: translate(320px, 165px); }
+      35%, 38% { opacity: 0; transform: translate(320px, 165px); }
+      39% { opacity: 0; transform: translate(500px, 165px); }
+      40% { opacity: 1; transform: translate(500px, 165px); }
+      52% { opacity: 1; transform: translate(640px, 165px); }
+      55%, 100% { opacity: 0; transform: translate(640px, 165px); }
+    }
+    @keyframes vuelve {
+      0%, 73% { opacity: 0; transform: translate(640px, 165px); }
+      75% { opacity: 1; transform: translate(630px, 165px); }
+      89% { opacity: 1; transform: translate(190px, 165px); }
+      91%, 100% { opacity: 0; transform: translate(180px, 165px); }
+    }
+  </style>
+  <defs>
+    <radialGradient id="brillo">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="verde">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#86efac"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="318" rx="16" fill="#0f0d1a" stroke="#2a2540"/>
+  <text x="32" y="40" class="titulo">Corre 24/7 en un servidor y desde ahí maneja tu PC</text>
+  <text x="32" y="62" class="sub">Sin escritorio remoto y sin abrir puertos: la conexión la abre tu PC, no el servidor.</text>
+
+  <!-- Tú -->
+  <rect class="caja" x="30" y="105" width="150" height="120" rx="14"/>
+  <rect x="88" y="120" width="34" height="56" rx="6" fill="none" stroke="#a78bfa" stroke-width="2"/>
+  <circle cx="105" cy="169" r="2.5" fill="#a78bfa"/>
+  <text x="105" y="198" class="etq">Tú</text>
+  <text x="105" y="215" class="mini">en la calle</text>
+
+  <!-- Servidor -->
+  <rect class="caja" x="320" y="105" width="180" height="120" rx="14"/>
+  <rect x="385" y="120" width="50" height="12" rx="3" fill="none" stroke="#a78bfa" stroke-width="2"/>
+  <rect x="385" y="137" width="50" height="12" rx="3" fill="none" stroke="#a78bfa" stroke-width="2"/>
+  <rect x="385" y="154" width="50" height="12" rx="3" fill="none" stroke="#a78bfa" stroke-width="2"/>
+  <circle cx="427" cy="126" r="2" fill="#22c55e"/><circle cx="427" cy="143" r="2" fill="#22c55e"/><circle cx="427" cy="160" r="2" fill="#22c55e"/>
+  <text x="410" y="198" class="etq">Atlas</text>
+  <text x="410" y="215" class="mini">tu servidor, siempre encendida</text>
+
+  <!-- PC -->
+  <rect class="caja" x="640" y="105" width="150" height="120" rx="14"/>
+  <rect x="685" y="120" width="60" height="40" rx="4" fill="none" stroke="#a78bfa" stroke-width="2"/>
+  <path d="M705,168 L725,168 M715,160 L715,168" stroke="#a78bfa" stroke-width="2"/>
+  <text x="715" y="198" class="etq">Tu PC</text>
+  <text x="715" y="215" class="mini">con el Atlas Sentinel</text>
+
+  <!-- Canales -->
+  <path class="chat" d="M180,165 L320,165"/>
+  <path class="canal" d="M640,165 L500,165"/>
+
+  <!-- Lo que le escribes -->
+  <g class="burbuja">
+    <rect x="22" y="76" width="300" height="24" rx="12" fill="#2e1065" stroke="#6d28d9"/>
+    <text x="172" y="93" fill="#ede9fe" font-size="12" text-anchor="middle">«arma el informe con el Excel de mi escritorio»</text>
+  </g>
+
+  <!-- Lo que pasa en la PC -->
+  <g class="trabajo">
+    <text x="715" y="248" class="mini">Excel → informe → PDF</text>
+    <rect x="660" y="256" width="110" height="6" rx="3" fill="#2a2540"/>
+    <rect class="barra" x="660" y="256" width="110" height="6" rx="3"/>
+  </g>
+  <g class="pdf">
+    <rect x="80" y="232" width="50" height="22" rx="5" fill="#14532d" stroke="#22c55e"/>
+    <text x="105" y="248" fill="#bbf7d0" font-size="11.5" font-weight="600" text-anchor="middle">PDF</text>
+  </g>
+
+  <!-- Pasos -->
+  <text x="410" y="292" class="paso p1">1 · Tu PC sale a buscar a tu Atlas y deja el canal abierto</text>
+  <text x="410" y="292" class="paso p2">2 · Le escribes desde donde estés</text>
+  <text x="410" y="292" class="paso p3">3 · La orden baja a tu PC por ese mismo canal</text>
+  <text x="410" y="292" class="paso p4">4 · Atlas trabaja en tu PC: abre el Excel y arma el informe</text>
+  <text x="410" y="292" class="paso p5">5 · El resultado te llega al chat. Tú nunca te sentaste</text>
+
+  <!-- El mensaje que viaja -->
+  <circle class="va" r="10" fill="url(#brillo)"/>
+  <!-- El resultado que vuelve -->
+  <circle class="vuelve" r="10" fill="url(#verde)"/>
+</svg>

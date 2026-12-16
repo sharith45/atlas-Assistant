@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 280" width="820" height="280" role="img" aria-label="Atlas recibe un encargo, lo planea, actúa, comprueba; si algo falla se corrige y vuelve a actuar; solo entrega lo que de verdad se hizo.">
+  <style>
+    text { font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+    .titulo { fill: #f3f0ff; font-size: 17px; font-weight: 600; }
+    .sub { fill: #9ca3af; font-size: 13px; }
+    .nodo { fill: #1b1730; stroke: #3b3360; stroke-width: 1.5; }
+    .etq { fill: #e5e7eb; font-size: 15px; font-weight: 600; text-anchor: middle; }
+    .mini { fill: #9ca3af; font-size: 11.5px; text-anchor: middle; }
+    .flecha { stroke: #4c4380; stroke-width: 2; fill: none; marker-end: url(#punta); }
+    .vuelta { stroke: #f59e0b; stroke-width: 2; fill: none; stroke-dasharray: 5 5; opacity: 0; animation: vuelta 10s infinite; }
+    .mal { fill: #ef4444; font-size: 13px; font-weight: 600; text-anchor: middle; opacity: 0; animation: mal 10s infinite; }
+    .corrige { fill: #f59e0b; font-size: 13px; font-weight: 600; text-anchor: middle; opacity: 0; animation: vuelta 10s infinite; }
+    .bien { fill: #22c55e; font-size: 13px; font-weight: 600; text-anchor: middle; opacity: 0; animation: bien 10s infinite; }
+    .entrega { fill: #22c55e; font-size: 13px; font-weight: 600; text-anchor: middle; opacity: 0; animation: entrega 10s infinite; }
+    .halo-comprueba { fill: none; stroke-width: 3; animation: halo 10s infinite; opacity: 0; }
+    .halo-entrega { fill: none; stroke: #22c55e; stroke-width: 3; opacity: 0; animation: entrega 10s infinite; }
+    @keyframes mal { 0%, 29% { opacity: 0; } 31%, 42% { opacity: 1; } 46%, 100% { opacity: 0; } }
+    @keyframes vuelta { 0%, 38% { opacity: 0; } 41%, 52% { opacity: 1; } 56%, 100% { opacity: 0; } }
+    @keyframes bien { 0%, 61% { opacity: 0; } 63%, 76% { opacity: 1; } 80%, 100% { opacity: 0; } }
+    @keyframes entrega { 0%, 79% { opacity: 0; } 82%, 96% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes halo {
+      0%, 29% { opacity: 0; stroke: #ef4444; }
+      31%, 42% { opacity: 1; stroke: #ef4444; }
+      46%, 61% { opacity: 0; stroke: #22c55e; }
+      63%, 76% { opacity: 1; stroke: #22c55e; }
+      80%, 100% { opacity: 0; stroke: #22c55e; }
+    }
+    .viaja { animation: viaja 10s linear infinite; }
+    @keyframes viaja {
+      0% { transform: translate(72px, 140px); }
+      30%, 40% { transform: translate(552px, 140px); }
+      42.5% { transform: translate(511px, 177px); }
+      45% { transform: translate(471px, 190px); }
+      47.5% { transform: translate(431px, 177px); }
+      50% { transform: translate(392px, 140px); }
+      62%, 70% { transform: translate(552px, 140px); }
+      80%, 100% { transform: translate(727px, 140px); }
+    }
+  </style>
+  <defs>
+    <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4c4380"/>
+    </marker>
+    <radialGradient id="brillo">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="278" rx="16" fill="#0f0d1a" stroke="#2a2540"/>
+  <text x="32" y="40" class="titulo">Hace el trabajo</text>
+  <text x="32" y="62" class="sub">Le dices qué quieres conseguir. Ella decide los pasos, los da, lo comprueba y se corrige si algo falla.</text>
+
+  <!-- Flechas entre pasos -->
+  <path class="flecha" d="M135,140 L163,140"/>
+  <path class="flecha" d="M295,140 L323,140"/>
+  <path class="flecha" d="M455,140 L483,140"/>
+  <path class="flecha" d="M615,140 L643,140"/>
+
+  <!-- La vuelta: si falla, se corrige y vuelve a actuar -->
+  <path class="vuelta" d="M550,168 Q470,250 400,170"/>
+  <text x="475" y="236" class="corrige">se corrige y lo intenta otra vez</text>
+
+  <!-- El trabajo que avanza: va detrás de los pasos para no tapar su texto -->
+  <circle class="viaja" r="11" fill="url(#brillo)"/>
+
+  <!-- Pasos -->
+  <rect class="nodo" x="10" y="112" width="125" height="56" rx="12"/>
+  <text x="72" y="137" class="etq">Encargo</text>
+  <text x="72" y="155" class="mini">lo que quieres</text>
+
+  <rect class="nodo" x="170" y="112" width="125" height="56" rx="12"/>
+  <text x="232" y="137" class="etq">Plan</text>
+  <text x="232" y="155" class="mini">los pasos</text>
+
+  <rect class="nodo" x="330" y="112" width="125" height="56" rx="12"/>
+  <text x="392" y="137" class="etq">Actúa</text>
+  <text x="392" y="155" class="mini">archivos, web, PC</text>
+
+  <rect class="nodo" x="490" y="112" width="125" height="56" rx="12"/>
+  <rect class="halo-comprueba" x="487" y="109" width="131" height="62" rx="14"/>
+  <text x="552" y="137" class="etq">Comprueba</text>
+  <text x="552" y="155" class="mini">¿quedó hecho?</text>
+
+  <rect class="nodo" x="650" y="112" width="155" height="56" rx="12"/>
+  <rect class="halo-entrega" x="647" y="109" width="161" height="62" rx="14"/>
+  <text x="727" y="137" class="etq">Entrega</text>
+  <text x="727" y="155" class="mini">y te lo cuenta</text>
+
+  <text x="552" y="96" class="mal">✗ algo falló</text>
+  <text x="552" y="96" class="bien">✓ comprobado</text>
+  <text x="727" y="96" class="entrega">solo lo que sí se hizo</text>
+
+</svg>

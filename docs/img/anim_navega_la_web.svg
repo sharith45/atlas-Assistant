@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" role="img" aria-label="Atlas usa internet de dos formas. Para un dato rápido busca y lee varias páginas sin abrir nada visible y contesta con su fuente. Para trabajar en una página maneja un navegador de verdad: escribe en los campos y pulsa los botones.">
+  <style>
+    text { font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+    .titulo { fill: #f3f0ff; font-size: 17px; font-weight: 600; }
+    .sub { fill: #9ca3af; font-size: 13px; }
+    .cab { fill: #c4b5fd; font-size: 13px; font-weight: 600; }
+    .nota { fill: #9ca3af; font-size: 11.5px; }
+    .carril { fill: #141124; stroke: #2a2540; }
+    .caja { fill: #1b1730; stroke: #3b3360; stroke-width: 1.5; }
+    .flecha { stroke: #4c4380; stroke-width: 2; fill: none; marker-end: url(#punta); }
+    .linea { stroke: #3b3360; stroke-width: 3; stroke-linecap: round; }
+    .a-pregunta { opacity: 0; animation: aPregunta 14s infinite; }
+    .a-lupa { transform-box: fill-box; transform-origin: center; animation: aLupa 14s infinite; }
+    .a-pag { stroke: #3b3360; animation: aPag 14s infinite; }
+    .a-pag2 { animation-delay: 0.5s; } .a-pag3 { animation-delay: 1s; }
+    .a-barrido { fill: url(#luz); opacity: 0; animation: aBarrido 14s infinite; }
+    .a-b2 { animation-delay: 0.5s; } .a-b3 { animation-delay: 1s; }
+    .a-resp { opacity: 0; animation: aResp 14s infinite; }
+    .b-pregunta { opacity: 0; animation: bPregunta 14s infinite; }
+    .b-campo1 { fill: #a78bfa; transform-origin: 506px 0; transform: scaleX(0); animation: bCampo1 14s infinite; }
+    .b-campo2 { fill: #a78bfa; transform-origin: 506px 0; transform: scaleX(0); animation: bCampo2 14s infinite; }
+    .b-boton { fill: #2e1065; stroke: #6d28d9; animation: bBoton 14s infinite; }
+    .b-hecho { opacity: 0; animation: bHecho 14s infinite; }
+    .b-cursor { opacity: 0; animation: bCursor 14s infinite; }
+    @keyframes aPregunta { 0%, 1% { opacity: 0; } 3%, 44% { opacity: 1; } 47%, 100% { opacity: 0; } }
+    @keyframes aLupa { 0%, 5% { transform: scale(1); } 8% { transform: scale(1.25); } 11% { transform: scale(1); } 14% { transform: scale(1.25); } 17%, 100% { transform: scale(1); } }
+    @keyframes aPag { 0%, 14% { stroke: #3b3360; } 17%, 40% { stroke: #a78bfa; } 46%, 100% { stroke: #3b3360; } }
+    @keyframes aBarrido { 0%, 14% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; transform: translateY(0); } 23% { opacity: 1; transform: translateY(46px); } 24%, 100% { opacity: 0; transform: translateY(46px); } }
+    @keyframes aResp { 0%, 30% { opacity: 0; } 34%, 44% { opacity: 1; } 47%, 100% { opacity: 0; } }
+    @keyframes bPregunta { 0%, 49% { opacity: 0; } 52%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes bCursor { 0%, 52% { opacity: 0; } 55%, 90% { opacity: 1; } 93%, 100% { opacity: 0; } }
+    @keyframes bCampo1 { 0%, 58% { transform: scaleX(0); } 65%, 95% { transform: scaleX(1); } 98%, 100% { transform: scaleX(0); } }
+    @keyframes bCampo2 { 0%, 68% { transform: scaleX(0); } 75%, 95% { transform: scaleX(1); } 98%, 100% { transform: scaleX(0); } }
+    @keyframes bBoton { 0%, 80% { fill: #2e1065; stroke: #6d28d9; } 82%, 95% { fill: #14532d; stroke: #22c55e; } 98%, 100% { fill: #2e1065; stroke: #6d28d9; } }
+    @keyframes bHecho { 0%, 83% { opacity: 0; } 86%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    .b-mueve { animation: bMueve 14s linear infinite; }
+    @keyframes bMueve {
+      0%, 53% { transform: translate(470px, 340px); }
+      58%, 66% { transform: translate(540px, 290px); }
+      68%, 76% { transform: translate(540px, 310px); }
+      80%, 100% { transform: translate(592px, 334px); }
+    }
+  </style>
+  <defs>
+    <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4c4380"/>
+    </marker>
+    <linearGradient id="luz" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="378" rx="16" fill="#0f0d1a" stroke="#2a2540"/>
+  <text x="32" y="40" class="titulo">Usa internet de dos formas</text>
+  <text x="32" y="62" class="sub">No se inventa los datos: los va a buscar. Y elige cómo según lo que le pidas.</text>
+
+  <!-- Carril A: un dato rápido -->
+  <rect class="carril" x="24" y="80" width="772" height="134" rx="12"/>
+  <text x="44" y="104" class="cab">Un dato rápido · búsqueda sin abrir nada visible</text>
+  <g class="a-pregunta">
+    <rect x="44" y="126" width="190" height="44" rx="12" fill="#2e1065" stroke="#6d28d9"/>
+    <text x="139" y="153" fill="#ede9fe" font-size="12" text-anchor="middle">«¿a cómo está el dólar hoy?»</text>
+  </g>
+  <path class="flecha" d="M240,148 L272,148"/>
+  <g class="a-lupa">
+    <circle cx="304" cy="144" r="13" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
+    <path d="M313,154 L324,166" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path class="flecha" d="M336,148 L366,148"/>
+  <g>
+    <rect class="caja a-pag" x="376" y="120" width="46" height="58" rx="5"/>
+    <path class="linea" d="M385,134 L413,134 M385,146 L413,146 M385,158 L404,158"/>
+    <rect class="a-barrido" x="376" y="120" width="46" height="12"/>
+    <rect class="caja a-pag a-pag2" x="434" y="120" width="46" height="58" rx="5"/>
+    <path class="linea" d="M443,134 L471,134 M443,146 L471,146 M443,158 L462,158"/>
+    <rect class="a-barrido a-b2" x="434" y="120" width="46" height="12"/>
+    <rect class="caja a-pag a-pag3" x="492" y="120" width="46" height="58" rx="5"/>
+    <path class="linea" d="M501,134 L529,134 M501,146 L529,146 M501,158 L520,158"/>
+    <rect class="a-barrido a-b3" x="492" y="120" width="46" height="12"/>
+    <text x="457" y="198" class="nota" text-anchor="middle">lee webs, PDF, Office y videos de YouTube</text>
+  </g>
+  <path class="flecha" d="M546,148 L578,148"/>
+  <g class="a-resp">
+    <rect x="588" y="126" width="190" height="44" rx="12" fill="#052e16" stroke="#15803d"/>
+    <text x="683" y="145" fill="#dcfce7" font-size="12" font-weight="600" text-anchor="middle">El dato, en segundos</text>
+    <text x="683" y="161" fill="#86efac" font-size="11" text-anchor="middle">con la fuente de donde salió</text>
+  </g>
+
+  <!-- Carril B: trabajar en una página -->
+  <rect class="carril" x="24" y="226" width="772" height="134" rx="12"/>
+  <text x="44" y="250" class="cab">Trabajar en una página · un navegador de verdad</text>
+  <g class="b-pregunta">
+    <rect x="44" y="272" width="190" height="44" rx="12" fill="#2e1065" stroke="#6d28d9"/>
+    <text x="139" y="291" fill="#ede9fe" font-size="12" text-anchor="middle">«inscríbeme en el curso</text>
+    <text x="139" y="307" fill="#ede9fe" font-size="12" text-anchor="middle">con mis datos»</text>
+  </g>
+  <path class="flecha" d="M240,294 L272,294"/>
+  <text x="330" y="290" class="nota" text-anchor="middle">clics, formularios,</text>
+  <text x="330" y="306" class="nota" text-anchor="middle">pestañas, archivos</text>
+  <path class="flecha" d="M392,294 L424,294"/>
+
+  <rect class="caja" x="434" y="258" width="200" height="92" rx="8"/>
+  <path d="M434,274 L634,274" stroke="#3b3360"/>
+  <circle cx="446" cy="266" r="3" fill="#ef4444"/><circle cx="456" cy="266" r="3" fill="#f59e0b"/><circle cx="466" cy="266" r="3" fill="#22c55e"/>
+  <rect x="480" y="261" width="140" height="10" rx="5" fill="#141124" stroke="#2a2540"/>
+  <text x="446" y="291" fill="#6d6890" font-size="9.5">Nombre</text>
+  <rect x="500" y="282" width="120" height="12" rx="3" fill="#141124" stroke="#3b3360"/>
+  <rect class="b-campo1" x="506" y="286" width="70" height="4" rx="2"/>
+  <text x="446" y="311" fill="#6d6890" font-size="9.5">Correo</text>
+  <rect x="500" y="302" width="120" height="12" rx="3" fill="#141124" stroke="#3b3360"/>
+  <rect class="b-campo2" x="506" y="306" width="96" height="4" rx="2"/>
+  <rect class="b-boton" x="560" y="324" width="60" height="18" rx="5"/>
+  <text x="590" y="337" fill="#f5f3ff" font-size="10" font-weight="600" text-anchor="middle">Enviar</text>
+
+  <g class="b-cursor">
+    <path class="b-mueve" d="M0,0 L0,15 L4,11 L7,18 L10,17 L7,10 L12,10 z" fill="#f5f3ff" stroke="#0f0d1a" stroke-width="1"/>
+  </g>
+
+  <g class="b-hecho">
+    <rect x="652" y="282" width="126" height="44" rx="12" fill="#052e16" stroke="#15803d"/>
+    <text x="715" y="301" fill="#dcfce7" font-size="12" font-weight="600" text-anchor="middle">✓ inscrito</text>
+    <text x="715" y="317" fill="#86efac" font-size="11" text-anchor="middle">y te lo confirma</text>
+  </g>
+</svg>
