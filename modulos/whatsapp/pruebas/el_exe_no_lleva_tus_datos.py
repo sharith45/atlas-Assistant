@@ -7,6 +7,7 @@ import io
 import os
 import re
 import sys
+import tempfile
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(AQUI)))
@@ -16,7 +17,6 @@ if RAIZ not in sys.path:
 SPEC = os.path.join(RAIZ, "compilador", "atlas.spec")
 COMPILAR = os.path.join(RAIZ, "compilador", "compilar.py")
 CONFIG = os.path.join(RAIZ, "core", "config.py")
-PLANTILLA = os.path.join(RAIZ, "obsidian_vault_plantilla")
 
 bien = 0
 mal = 0
@@ -72,13 +72,11 @@ comprobar("y el `.spec` la usa: la pide Y la copia",
           {"recursos_al_lado_del_exe", "copiar_recursos"} <= _llamadas_spec,
           "sin las dos, la lista es decoracion y el build reparte otra cosa")
 
-print("\n[1] LA BOVEDA QUE VIAJA ES LA PLANTILLA, NO LA TUYA")
-comprobar("el build empaqueta `obsidian_vault_plantilla`",
-          viaja("obsidian_vault_plantilla"),
-          f"{len([r for r in rutas if 'obsidian' in r])} ruta(s) de boveda")
-comprobar("y NO empaqueta la boveda real",
-          not viaja("obsidian_vault"),
-          "no se toca la del que compila")
+print("\n[1] LA BOVEDA NO VIAJA: ATLAS LA CREA SOLA")
+_de_boveda = [r for r in rutas if "obsidian" in r]
+comprobar("el build NO empaqueta ninguna boveda",
+          not _de_boveda,
+          ", ".join(_de_boveda) if _de_boveda else "ni la del que compila ni una plantilla")
 
 print("\n[2] LAS CLAVES NO VIAJAN")
 
@@ -135,27 +133,23 @@ comprobar("y se la escribe sola en `datos/` en el primer arranque",
           "declarada y llamada" if _siembra
           else "nadie llama a `_sembrar_si_falta`: el .exe arranca sin modelos")
 
-print("\n[3] LA PLANTILLA TRAE ESTRUCTURA Y NI UNA NOTA")
-comprobar("existe la plantilla", os.path.isdir(PLANTILLA), PLANTILLA)
-if os.path.isdir(PLANTILLA):
-    for rel in ("index.md", "ATLAS.md", "README.md", "raw", "raw/archivados", "wiki"):
-        ruta = os.path.join(PLANTILLA, rel.replace("/", os.sep))
-        comprobar(f"trae `{rel}`", os.path.exists(ruta))
+print("\n[3] LA BOVEDA SE CREA SOLA, CON ESTRUCTURA Y NI UNA NOTA")
+os.environ["GIT_SYNC_ENABLED"] = "false"
+from core.obsidian_memory import ObsidianMemoryManager            # noqa: E402
 
-    notas = []
-    for r, _, fs in os.walk(PLANTILLA):
-        for f in fs:
-            if f.endswith(".md") and f not in ("index.md", "ATLAS.md", "README.md"):
-                notas.append(os.path.join(r, f))
-    comprobar("y NINGUNA nota de nadie", not notas,
-              f"{len(notas)} nota(s) colada(s)" if notas else "vacia de contenido")
+BOVEDA = os.path.join(tempfile.mkdtemp(prefix="atlas_boveda_"), "obsidian_vault")
+ObsidianMemoryManager(vault_path=BOVEDA, git_enabled=False)
+comprobar("arrancar sin boveda la crea", os.path.isdir(BOVEDA), BOVEDA)
+for rel in ("ATLAS.md", "raw", "raw/archivados", "wiki"):
+    comprobar(f"con `{rel}`", os.path.exists(os.path.join(BOVEDA, rel.replace("/", os.sep))))
 
-    # El indice tiene sus secciones pero no enlaces a notas de otro.
-    idx = io.open(os.path.join(PLANTILLA, "index.md"), encoding="utf-8").read()
-    comprobar("el indice conserva sus secciones", idx.count("\n## ") >= 6,
-              f"{idx.count(chr(10) + '## ')} secciones")
-    comprobar("y no lleva ni un wikilink a notas ajenas",
-              "[[" not in idx, "sin enlaces heredados")
+notas = []
+for r, _, fs in os.walk(BOVEDA):
+    for f in fs:
+        if f.endswith(".md") and f not in ("index.md", "ATLAS.md"):
+            notas.append(os.path.join(r, f))
+comprobar("y NINGUNA nota de nadie", not notas,
+          f"{len(notas)} nota(s) colada(s)" if notas else "vacia de contenido")
 
 def lo_que_lleva_dentro(texto: str) -> list:
     """Devuelve las variables cuyo valor parece una clave o un dato personal.

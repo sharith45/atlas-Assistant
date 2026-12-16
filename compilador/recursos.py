@@ -27,14 +27,7 @@ def recursos_al_lado_del_exe(raiz: str):
         (os.path.join(raiz, "assets", "silero_vad.onnx"), os.path.join("assets", "silero_vad.onnx")),
     ]
 
-    # Se empaqueta `obsidian_vault_plantilla/` como `obsidian_vault`, nunca la bóveda real.
-    # Sin plantilla se compila sin bóveda, con aviso.
-    vault_tpl = os.path.join(raiz, "obsidian_vault_plantilla")
-    if os.path.isdir(vault_tpl):
-        salida.append((vault_tpl, "obsidian_vault"))
-    else:
-        print("[recursos] AVISO: no hay `obsidian_vault_plantilla/`. Se compila "
-              "SIN boveda -- nunca con la del que compila.")
+    # La bóveda no viaja: Atlas la crea sola al arrancar (`core/obsidian_memory.py`).
 
     # Se empaqueta `.env.ejemplo` como `.env`, sin claves reales.
     # Si falta la plantilla, se compila sin `.env`; nunca se usa el real.
