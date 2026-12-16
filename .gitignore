@@ -1,0 +1,117 @@
+# ─── Secretos y credenciales (NUNCA versionar) ───────────────────
+.env
+.env.*
+!.env.ejemplo
+*.key
+.klb_id
+openatlas.json
+opencode.json
+*token*.txt
+*token*.json
+*secret*
+
+# ─── Área de experimentación local (NO es código fuente; contiene un token) ──
+scratch/
+
+# ─── WhatsApp (ver modulos/whatsapp/) ─────────────────────────────
+# node_modules se instala una vez (npm install) y se reconstruye siempre igual
+# desde package.json -- no aporta nada versionado y pesa mucho.
+modulos/whatsapp/node_modules/
+modulos/whatsapp/npm-debug.log*
+# `datos/` es de la persona que usa Atlas, no del proyecto: dentro están las
+# credenciales de su WhatsApp vinculado y sus conversaciones reales. Versionar
+# esto sería publicar la sesión de alguien.
+modulos/whatsapp/datos/
+# El informe de `revisar.py` lleva dentro mensajes reales, por lo mismo.
+modulos/whatsapp/revision_envios.txt
+
+# ─── Caché de Python ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ─── Entornos virtuales ──────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ─── Estado y caché en runtime de Atlas ──────────────────────────
+# Permisos, ubicación, sesiones del navegador y caché de páginas: todo lo que
+# Atlas aprende usándose vive en `datos/` (ver core/paths.py::datos_dir).
+datos/
+archivos/
+pid.txt
+logs/
+consultas/
+browser/search/cortex/
+
+# ─── Espacio de trabajo del agente OS y planes generados ─────────
+# El agente escribe aquí sus entregables; no forman parte del código fuente.
+workspace/
+missions/
+
+# ─── Los agentes que Atlas crea usándose ─────────────────────────
+# Su ficha (con el prompt entero), su cuaderno y lo que construyen. Es estado
+# de uso, igual que `datos/` y `workspace/`, y viene del mismo sitio. Solo viajan las
+# fichas de la plantilla. Va anclado a la raiz: sin `/` tapaba tambien `prompts/agentes/`.
+/agentes/*/*
+!/agentes/*/*.md
+
+# ─── Memoria interna de Atlas (vault de runtime, NO el vault del usuario) ──
+obsidian_vault/
+
+# ─── Entregables de demostración generados (binarios ofimáticos) ─
+*.docx
+*.xlsx
+*.pptx
+*.pdf
+!plantilla_base.docx
+!plantilla_base.xlsx
+
+# ─── Artefactos temporales / de sistema ──────────────────────────
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Configuración local de herramientas de IA (por sesión) ──────
+.claude/
+
+# ─── Reglas propias del perímetro (contienen rutas locales de la máquina) ──
+# La plantilla documentada sí se versiona: permission_rules.example.json
+permission_rules.json
+
+# Claves privadas. Nunca al repositorio.
+claves/
+*.pem
+
+# Volcados de extraccion del DOM: llevan dentro lo que hubiera en pantalla
+informe_dom*.txt
+atlas_informe_dom*.txt
+
+# ─── Caché del navegador de Atlas ──────────────────────────────
+# Perfil de Chromium con las sesiones abiertas, capturas y páginas guardadas.
+atlas_cache/
+
+# ─── Binarios compilados ───────────────────────────────────────
+# Se generan con `compilador/` y `sentinel_src/`; van como adjunto de una versión,
+# no dentro del código.
+*.exe
+
+# ─── Material de trabajo que no es código ──────────────────────
+prototipos/
+presentacion/
+respaldos/
+*.respaldo-*
+*.bak
+*.jsonl
