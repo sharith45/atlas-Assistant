@@ -1,0 +1,12 @@
+{
+  "_comentario": "Copia este archivo como 'permission_rules.json' para ampliar el perímetro de trabajo del os_agent. Todo es opcional: sin el archivo se usa el perímetro de fábrica, que ya es seguro. Estas reglas SOLO SUMAN: no pueden desactivar las protecciones incorporadas (el código de Atlas y el resto del disco siguen fuera de su alcance, y ningún comando declarado seguro puede volver inocuo un 'rm' fuera del perímetro).",
+
+  "_raices_extra": "Carpetas fuera de workspace/ donde el agente también puede trabajar. Relativas a la raíz del proyecto o absolutas.",
+  "raices_extra": [],
+
+  "_prohibido_extra": "Carpetas que quieres proteger aunque estén dentro del workspace.",
+  "prohibido_extra": [],
+
+  "_comandos_seguros_extra": "Comandos de diagnóstico que declaras inocuos (p. ej. 'docker ps', 'winget list'): dejan de contar como 'modifica el entorno' y sus rutas ya no se comparan con el perímetro. Se comparan por prefijo de palabra entera, trozo a trozo del comando. NO quitan la pregunta del modo manual ni la de 'acepta ediciones', y no sirven para lo crítico (sudo, reg, git push...) ni para lo que borra (rm, del, Remove-Item...): eso se sigue juzgando como siempre.",
+  "comandos_seguros_extra": []
+}

@@ -1,0 +1,97 @@
+PyQt6>=6.4.0
+playwright>=1.40.0
+# La 2.x cambió la API (clase `Stealth` en vez de la función `stealth_async`).
+# browser/web_controller.py admite las dos, pero se pide la 2.x, que es la que
+# mantiene las evasiones al día.
+playwright-stealth>=2.0
+rich>=13.0.0
+mss>=9.0.0
+Pillow>=10.0.0
+openai>=1.3.0
+python-dotenv>=1.0.0
+# CON TOPE: en mcp 2.x `FastMCP` pasa a llamarse `MCPServer` y cambia la API.
+# browser/search/server.py hace `from mcp.server.fastmcp import FastMCP`, asi que
+# con la 2.x el buscador entero no carga. Paso en el VPS el 11/09/2026: la PC
+# tenia la 1.26.0 y el servidor recien instalado se trajo la 2.2.0.
+mcp>=1.0,<2
+aiohttp>=3.9.0
+requests>=2.31.0
+html2text
+beautifulsoup4
+# `duckduckgo-search` se renombro a `ddgs` y el viejo ya no devuelve nada (lo
+# avisa en cada llamada). El codigo prefiere `ddgs` y cae al otro si no esta,
+# asi que se instalan los dos y la busqueda deja de depender de un paquete muerto.
+ddgs
+duckduckgo-search
+pypdf
+docx2txt
+openpyxl
+youtube-transcript-api
+psutil>=5.9.0
+trafilatura>=1.6.0
+reportlab>=4.1.0
+python-docx>=1.1.0
+python-pptx>=1.0.2   # el editor de presentaciones (herramientas/generador_pptx.py) usa la API de la 1.0
+winsdk>=1.0.0b10; sys_platform == "win32"
+# Con lo que Atlas oye las notas de voz y mira los stickers y las fotos que le
+# llegan por WhatsApp (modulos/whatsapp/medios.py). Faltaba de esta lista:
+# estaba instalado en la maquina de desarrollo por acumulacion, y en un clon
+# limpio `medios.disponible()` devolvia False -- ningun audio se transcribia
+# nunca y a los contactos se les contestaba "no se pudo escuchar", sin nada en
+# la terminal que dijera por que.
+google-genai>=1.0.0
+
+# El motor del detector de voz (core/vad.py). Es lo que distingue una voz de un
+# portazo: sin el, el oido cae al criterio de energia, que daba los golpes secos
+# por voz el 75% del tiempo (medido).
+#
+# SOLO onnxruntime, NO el paquete `silero-vad`: ese arrastra torch, que en un
+# ejecutable son cientos de megas. El modelo (1,2 MB) viaja en assets/.
+onnxruntime>=1.16
+
+# -- EL PANEL Y EL TUNEL ------------------------------------------------------
+# Faltaban, y son IMPRESCINDIBLES: `core/web_server.py` importa uvicorn y
+# `core/node_manager.py` importa fastapi AL RAS, sin try. En un clon limpio
+# Atlas ni arrancaba y habia que adivinarlo (pasado el 2026-09-09 montandola en
+# un VPS nuevo: "No module named fastapi", a instalar a mano).
+fastapi>=0.110
+uvicorn>=0.27
+# El motor de WhatsApp habla por WebSocket con el proceso Go.
+websockets>=12.0
+
+# -- LA VOZ -------------------------------------------------------------------
+# Sin estas dos Atlas arranca pero MUDA, y el unico rastro es un
+# "[ATLAS] Sin audio disponible (falta edge-tts o pygame)" que no dice que hay
+# que instalar. edge-tts sintetiza; pygame reproduce.
+#
+# EDGE-TTS, CON MINIMO Y CON TOPE (29/11/2026). El 10/10/2026 Microsoft cambio
+# la firma de la conexion (Sec-MS-GEC v2). La 7.2.8 manda la vieja y recibe un
+# 403: las notas de voz del servidor estuvieron 7 semanas saliendo escritas.
+# La 7.3.1 manda la nueva y es la probada. La 7.4 (29/11/2026) mueve por dentro
+# piezas que usan las llamadas (`_EDGE_POR_DENTRO`, en llamadas_voz.py) y
+# reintenta por su cuenta: no se sube sin probarla. Si se cambia esta linea, se
+# cambia tambien la regla de `core/instalador.py`: con edge-tts ya instalada,
+# nadie vuelve a pasar este fichero por pip, y quien la pone al dia es esa
+# regla.
+edge-tts>=7.3.1,<7.4
+pygame>=2.5
+# Conversion del audio que devuelve edge-tts (core/voice.py).
+av>=11.0
+# Las NOTAS DE VOZ de WhatsApp (modulos/whatsapp/notas_de_voz.py). Sin esto
+# Atlas escribe parrafos enteros donde debia mandar un audio, y el unico
+# rastro es "[WhatsApp/Voz] no se pudo mandar hablado (No module named
+# 'soundfile')". El wheel de PyPI trae libsndfile dentro.
+soundfile>=0.12
+
+# -- VINCULAR WHATSAPP --------------------------------------------------------
+# El QR que pinta el panel para enlazar el telefono. Sin esto el boton
+# "Vincular WhatsApp" no tiene nada que mostrar.
+qrcode>=7.4
+
+# -- VARIOS QUE YA SE USABAN SIN DECLARAR -------------------------------------
+numpy>=1.24          # core/oido.py, tratamiento del audio del microfono
+PyYAML>=6.0          # herramientas/generador_pptx.py
+PyMuPDF>=1.23        # core/documentos.py, leer PDFs (se importa como `fitz`)
+
+# Solo Windows: voz del sistema (SAPI) y utilidades nativas del Agente OS.
+pywin32>=306; sys_platform == "win32"
