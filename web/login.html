@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <title>Atlas — Iniciar Sesión</title>
+    <link rel="icon" type="image/png" href="/favicon.ico">
+    <!-- Fuente Outfit, la misma que el panel. Si no carga, la página usa las del sistema. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!--
+      El script depende de `ejecutarLogin`, `checkExistingAuth`, `from`, `redirect` y los `id`.
+      Mensajes del servidor tal cual (`data.detail`).
+    -->
+    <style>
+        :root {
+            color-scheme: dark;
+            --fondo: #070a14;
+            --tinta: #f1f3ff;
+            --tinta-2: #a9b3cc;
+            --tinta-3: #8490ad;
+            --raya: rgba(148, 163, 184, 0.30);
+            --acento: #8b5cf6;
+            --acento-rgb: 139, 92, 246;
+            --foco: #c4b5fd;
+            --danger-text: #fca5a5;
+            --success-text: #86efac;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Outfit', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background:
+                radial-gradient(900px 600px at 50% -5%, rgba(var(--acento-rgb), 0.09), transparent 65%),
+                var(--fondo);
+            background-attachment: fixed;
+            color: var(--tinta);
+            min-height: 100%;
+            display: grid;
+            place-items: center;
+            padding: 20px 24px;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--foco);
+            outline-offset: 2px;
+        }
+
+        /*
+         * Contenedor del formulario. Conserva `id="loginCard"`, que `ejecutarLogin` sacude
+         * cuando la clave no vale.
+         */
+        .acceso {
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+        }
+
+        .acceso.shake {
+            animation: accesoTiembla 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        @keyframes accesoTiembla {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(5px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+
+        /*
+         * Lienzo mayor que la bola (62 %), para que el resplandor no se corte.
+         * Los márgenes negativos devuelven ese espacio al texto.
+         */
+        #loginOrbCanvas {
+            display: block;
+            width: 280px;
+            height: 280px;
+            margin: -36px auto -30px;
+            pointer-events: none;
+        }
+
+        /* Sin WebGL se dibuja una esfera en CSS y la entrada funciona igual. */
+        #loginOrbCanvas.orbe-sin-webgl {
+            background: radial-gradient(circle closest-side at 50% 50%,
+                #ffffff 0%, #ede9fe 5%, #a78bfa 14%, #6d28d9 27%,
+                #1e1b4b 42%, #0b1026 56%, #0b1026 60.5%,
+                rgba(139, 92, 246, 0.42) 61.5%, rgba(139, 92, 246, 0) 80%);
+            animation: orbeSinWebgl 5s ease-in-out infinite;
+        }
+        #loginOrbCanvas.orbe-sin-webgl[data-estado="listening"] { animation-duration: 2.6s; }
+        #loginOrbCanvas.orbe-sin-webgl[data-estado="thinking"] { animation-duration: 1.5s; }
+        #loginOrbCanvas.orbe-sin-webgl[data-estado="speaking"] { animation-duration: 0.8s; }
+
+        @keyframes orbeSinWebgl {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.025); filter: brightness(1.14); }
+        }
+
+        .acceso-nombre {
+            font-size: 34px;
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: 0.62em;
+            /*
+             * `letter-spacing` deja un hueco tras la última letra; `text-indent` lo compensa para
+             * que el nombre quede centrado.
+             */
+            text-indent: 0.62em;
+            color: #ffffff;
+        }
+
+        .acceso-frase {
+            margin: 14px 0 28px;
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: var(--tinta-2);
+        }
+
+        /*
+         * Texto de los avisos; lo pone `mostrarMensaje()`, casi siempre con el mensaje del
+         * servidor.
+         */
+        .banner-alert {
+            display: none;
+            align-items: flex-start;
+            gap: 9px;
+            text-align: left;
+            font-size: 13.5px;
+            line-height: 1.45;
+            padding: 2px 0 2px 12px;
+            border-left: 2px solid currentColor;
+            margin-bottom: 20px;
+        }
+
+        .banner-alert svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .banner-alert.error {
+            display: flex;
+            color: var(--danger-text);
+        }
+
+        .banner-alert.info {
+            display: flex;
+            color: var(--success-text);
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--tinta-2);
+            margin-bottom: 2px;
+        }
+
+        .input-box {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--raya);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-box:focus-within {
+            border-color: var(--foco);
+            box-shadow: 0 1px 0 0 var(--foco);
+        }
+
+        .input-box input {
+            flex: 1;
+            min-width: 0;
+            background: transparent !important;
+            border: none;
+            outline: none;
+            padding: 11px 0;
+            color: var(--tinta);
+            font-family: inherit;
+            /* 16 px: por debajo, el iPhone hace zoom al tocar el campo. */
+            font-size: 16px;
+            color-scheme: dark;
+        }
+
+        .input-box input::placeholder {
+            color: var(--tinta-3);
+        }
+
+        /*
+         * El autofill pinta el campo de blanco o amarillo. Se tapa con una sombra interior del
+         * color del fondo, lo único que ese estilo respeta.
+         */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        input:-webkit-autofill:active,
+        input:-internal-autofill-selected {
+            -webkit-box-shadow: 0 0 0 1000px #070a14 inset !important;
+            box-shadow: 0 0 0 1000px #070a14 inset !important;
+            -webkit-text-fill-color: #f8fafc !important;
+            color: #f8fafc !important;
+            caret-color: #c4b5fd !important;
+            background-color: #070a14 !important;
+            transition: background-color 5000000s ease-in-out 0s, color 5000000s ease-in-out 0s !important;
+        }
+
+        .input-box input:autofill {
+            background-color: #070a14 !important;
+            color: #f8fafc !important;
+            box-shadow: 0 0 0 1000px #070a14 inset !important;
+        }
+
+        .toggle-password {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: var(--tinta-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+
+        .toggle-password:hover {
+            color: #ffffff;
+        }
+
+        .toggle-password svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .toggle-password[aria-pressed="true"] .ojo-raya {
+            display: none;
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 2px 0 22px;
+            font-size: 13px;
+            color: var(--tinta-2);
+        }
+
+        .remember-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            cursor: pointer;
+            user-select: none;
+            text-align: left;
+        }
+
+        .remember-checkbox input {
+            accent-color: var(--acento);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .session-info-badge {
+            font-size: 12px;
+            color: var(--tinta-3);
+            white-space: nowrap;
+        }
+
+        /* Único elemento brillante aparte de la esfera. */
+        .btn-submit {
+            width: 100%;
+            min-height: 50px;
+            border: none;
+            border-radius: 999px;
+            background: var(--tinta);
+            color: #0a0e1c;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 0 1px rgba(var(--acento-rgb), 0.6), 0 10px 40px -8px rgba(var(--acento-rgb), 0.7);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-submit svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn-spinner {
+            display: none;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(10, 14, 28, 0.25);
+            border-top-color: #0a0e1c;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .acceso-pie {
+            margin-top: 22px;
+            font-size: 11px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--tinta-3);
+        }
+
+        /* Móvil: el botón debe caber sin desplazar la página en 375 x 667. */
+        @media (max-width: 480px), (max-height: 720px) {
+            body { padding: 12px 22px; }
+            #loginOrbCanvas { width: 220px; height: 220px; margin: -30px auto -26px; }
+            .acceso-nombre { font-size: 30px; }
+            .acceso-frase { margin: 12px 0 22px; }
+            .form-options { margin-bottom: 18px; }
+            .acceso-pie { margin-top: 16px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .acceso.shake { animation: none; }
+            #loginOrbCanvas.orbe-sin-webgl { animation: none; }
+            .btn-submit { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="acceso" id="loginCard">
+        <!-- Decorativa: los lectores de pantalla la omiten. -->
+        <canvas id="loginOrbCanvas" aria-hidden="true"></canvas>
+
+        <h1 class="acceso-nombre">ATLAS</h1>
+        <p class="acceso-frase">Todo lo tuyo, a una frase de distancia.</p>
+
+        <div id="alertBanner" class="banner-alert" role="alert">
+            <svg id="alertIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span id="alertText"></span>
+        </div>
+
+        <form id="loginForm" onsubmit="ejecutarLogin(event)" autocomplete="off">
+            <div class="form-group">
+                <label class="form-label" for="username">Usuario</label>
+                <div class="input-box">
+                    <input type="text" id="username" name="username" placeholder="Tu usuario" required autofocus autocomplete="username" autocapitalize="none" spellcheck="false">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Contraseña</label>
+                <div class="input-box">
+                    <input type="password" id="password" name="password" placeholder="Tu contraseña" required autocomplete="current-password">
+                    <button type="button" class="toggle-password" id="togglePassword" onclick="togglePasswordVis()" title="Mostrar u ocultar contraseña" aria-label="Mostrar la contraseña" aria-pressed="false">
+                        <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path class="ojo-raya" d="M4 4l16 16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-options">
+                <label class="remember-checkbox">
+                    <input type="checkbox" id="rememberMe" checked>
+                    <span>Mantener sesión activa</span>
+                </label>
+                <span class="session-info-badge">3 días de validez</span>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn-submit">
+                <div id="btnSpinner" class="btn-spinner"></div>
+                <span id="btnText">Entrar</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="M12 5l7 7-7 7"></path>
+                </svg>
+            </button>
+        </form>
+
+        <p class="acceso-pie">Acceso privado</p>
+    </main>
+
+    <script>
+        // Copia de la esfera de `web/panel.html`; cada página lleva la suya.
+        // Estados: reposo, escuchando, pensando, hablando; los marca el formulario.
+
+        // Estados de la esfera. Acepta también los de `set_agent_state`, sin traducir.
+        const ORBE_ESTADOS = ['reposo', 'escuchando', 'pensando', 'hablando'];
+        const ORBE_ALIAS = { idle: 'reposo', listening: 'escuchando', thinking: 'pensando', speaking: 'hablando' };
+        // Paleta violeta de Atlas: a principal, b secundario, c luz (casi blanco).
+        const ORBE_ACENTO = { a: [138, 92, 246], b: [236, 72, 153], c: [237, 233, 254] };
+        const ORBE_CANALES = ['a', 'b', 'c'];
+        const ORBE_ATRIBUTOS = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false };
+
+        // Un rectángulo que cubre el lienzo. No declara uniformes: en WebGL 1, uno con distinta
+        // precisión en cada sombreador no enlaza.
+        const ORBE_VS = `
+attribute vec2 aPos;
+varying vec2 vUv;
+void main() {
+    vUv = aPos;
+    gl_Position = vec4(aPos, 0.0, 1.0);
+}
+`;
+
+        // Sombreador de la esfera. uVoz y uOido llegan ya pesados por el estado.
+        // uClaro en 1 con el tema claro: la esfera pasa a cristal oscuro.
+        const ORBE_FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 vUv;
+uniform vec2 uAsp;
+uniform vec2 uCentro;
+uniform float uRadio;
+uniform float uPx;
+uniform mat3 uRot;
+uniform vec3 uColA;
+uniform vec3 uColB;
+uniform vec3 uColC;
+uniform float uResp;
+uniform float uFlujo;
+uniform float uOnda;
+uniform float uVoz;
+uniform float uOido;
+uniform float uEscucha;
+uniform float uPensar;
+uniform float uEnergia;
+uniform float uClaro;
+
+float azar(vec3 p) {
+    p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
+    p *= 17.0;
+    return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+}
+float ruido(vec3 x) {
+    vec3 i = floor(x);
+    vec3 f = fract(x);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(
+        mix(mix(azar(i), azar(i + vec3(1.0, 0.0, 0.0)), f.x),
+            mix(azar(i + vec3(0.0, 1.0, 0.0)), azar(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+        mix(mix(azar(i + vec3(0.0, 0.0, 1.0)), azar(i + vec3(1.0, 0.0, 1.0)), f.x),
+            mix(azar(i + vec3(0.0, 1.0, 1.0)), azar(i + vec3(1.0, 1.0, 1.0)), f.x), f.y),
+        f.z);
+}
+float fbm(vec3 p) {
+    float s = 0.0;
+    float a = 0.5;
+    for (int i = 0; i < 4; i++) {
+        s += a * ruido(p);
+        p = p * 2.03 + vec3(1.7, 9.2, 4.1);
+        a *= 0.5;
+    }
+    return s;
+}
+void main() {
+    vec2 q = (vUv * uAsp - uCentro) / uRadio;
+    float r0 = length(q);
+    if (r0 > 1.7) { gl_FragColor = vec4(0.0); return; }
+    // El contorno: lobulos suaves que la voz hace crecer y recorrer el borde.
+    float ang = atan(q.y, abs(q.x) + abs(q.y) < 0.000001 ? 0.000001 : q.x);
+    float lob = sin(ang * 3.0 + uOnda) * 0.5 + sin(ang * 5.0 - uOnda * 1.3) * 0.3 + sin(ang * 8.0 + uOnda * 2.1) * 0.2;
+    float R = uResp + uVoz * (0.05 + 0.075 * lob) + uOido * (0.02 * lob - 0.03);
+    vec2 p = q / R;
+    float r = length(p);
+    float canto = 1.0 - smoothstep(1.0 - uPx * 1.5, 1.0, r);
+    vec3 col = vec3(0.0);
+    float cuerpo = 0.0;
+    if (r < 1.0) {
+        float z = sqrt(1.0 - r * r);
+        vec3 m = vec3(p, z) * uRot;
+        // Capa de fuera: ruido deformado por otro ruido, y de el solo las crestas.
+        vec3 s = m * 1.55;
+        float w1 = fbm(s + vec3(0.0, 0.0, uFlujo * 0.30));
+        float w2 = fbm(s * 1.35 + (w1 - 0.5) * 1.6 + vec3(uFlujo * 0.10, -uFlujo * 0.17, 0.0));
+        float veta = pow(1.0 - abs(2.0 * w2 - 1.0), mix(6.0, 10.0, uPensar));
+        // Capa de dentro, en una esfera mas pequena: da el fondo.
+        float ri = r / 0.60;
+        float hondo = 0.0;
+        if (ri < 1.0) {
+            vec3 mi = vec3(p / 0.60, sqrt(1.0 - ri * ri)) * uRot;
+            float w3 = fbm(mi * 2.1 + vec3(0.0, uFlujo * 0.42, 0.0) + (w1 - 0.5));
+            hondo = pow(1.0 - abs(2.0 * w3 - 1.0), 5.0) * (1.0 - ri * ri);
+        }
+        vec3 tono = mix(uColA, uColB, smoothstep(0.38, 0.62, w1));
+        col = mix(vec3(0.012, 0.014, 0.045), vec3(0.026, 0.022, 0.075), uClaro);
+        col += tono * veta * (0.30 + 0.70 * z) * uEnergia;
+        col += mix(uColB, uColC, 0.55) * hondo * 0.55 * uEnergia;
+        // Chispas, solo al pensar.
+        float chispa = smoothstep(0.80, 0.92, ruido(m * 7.0 + vec3(uFlujo * 1.6))) * uPensar;
+        col += uColC * chispa * 0.5 * z;
+        // Ondas: entran al escuchar, salen al hablar.
+        float anillos = 0.5 + 0.5 * sin(r * 15.0 - uOnda * 3.0);
+        col += uColA * anillos * anillos * (1.0 - z) * (0.10 * uEscucha + 0.55 * uOido);
+        // Nucleo y borde.
+        float cierre = mix(11.0, 5.0, clamp(uVoz + 0.3 * uPensar, 0.0, 1.0));
+        col += uColC * exp(-r * r * cierre) * (0.50 + 0.75 * uVoz + 0.15 * uPensar);
+        col += tono * exp(-r * 2.6) * 0.30;
+        col += mix(uColA, uColC, 0.45) * pow(1.0 - z, 2.6) * (0.75 + 0.9 * uOido + 0.5 * uVoz);
+        col *= canto;
+        cuerpo = mix(0.62, 0.97, uClaro) * canto;
+    }
+    float fuera = max(r - 1.0, 0.0);
+    float fundido = 1.0 - smoothstep(1.45, 1.7, r0);
+    float halo = exp(-fuera * 6.0) * (1.0 - canto);
+    col += mix(uColA, uColB, 0.25) * halo * (0.16 + 0.5 * uVoz + 0.2 * uOido + 0.08 * uPensar) * (1.0 + 0.8 * uClaro);
+    col *= fundido;
+    // Sobre fondo claro la luz no se ve: lo que asienta la esfera es una sombra.
+    float sombra = uClaro * 0.15 * exp(-fuera * 5.0) * (1.0 - canto) * fundido;
+    float alfa = clamp(max(max(cuerpo * fundido, sombra), max(col.r, max(col.g, col.b))), 0.0, 1.0);
+    gl_FragColor = vec4(col, alfa);
+}
+`;
+
+        function orbeCompilar(gl, tipo, fuente) {
+            const s = gl.createShader(tipo);
+            gl.shaderSource(s, fuente);
+            gl.compileShader(s);
+            if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) {
+                const detalle = gl.getShaderInfoLog(s) || 'sin detalle';
+                gl.deleteShader(s);
+                throw new Error('Sombreador: ' + detalle);
+            }
+            return s;
+        }
+
+        function orbeEnlazar(gl, vs, fs) {
+            const v = orbeCompilar(gl, gl.VERTEX_SHADER, vs);
+            const f = orbeCompilar(gl, gl.FRAGMENT_SHADER, fs);
+            const prog = gl.createProgram();
+            gl.attachShader(prog, v);
+            gl.attachShader(prog, f);
+            gl.linkProgram(prog);
+            gl.deleteShader(v);
+            gl.deleteShader(f);
+            if (!gl.getProgramParameter(prog, gl.LINK_STATUS) && !gl.isContextLost()) {
+                const detalle = gl.getProgramInfoLog(prog) || 'sin detalle';
+                gl.deleteProgram(prog);
+                throw new Error('Programa: ' + detalle);
+            }
+            const u = {};
+            const cuantos = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS) || 0;
+            for (let i = 0; i < cuantos; i++) {
+                const nombre = gl.getActiveUniform(prog, i).name;
+                u[nombre] = gl.getUniformLocation(prog, nombre);
+            }
+            return { prog: prog, u: u, aPos: gl.getAttribLocation(prog, 'aPos') };
+        }
+
+        // Matriz de rotación Rz(az) · Rx(ax) · Ry(ay), por columnas como exige WebGL.
+        function orbeRotacion(ax, ay, az, sal) {
+            const ca = Math.cos(ax), sa = Math.sin(ax);
+            const cb = Math.cos(ay), sb = Math.sin(ay);
+            const cc = Math.cos(az), sc = Math.sin(az);
+            const m00 = cb, m02 = sb;
+            const m10 = sa * sb, m11 = ca, m12 = -sa * cb;
+            sal[0] = cc * m00 - sc * m10; sal[1] = sc * m00 + cc * m10; sal[2] = -ca * sb;
+            sal[3] = -sc * m11;           sal[4] = cc * m11;           sal[5] = sa;
+            sal[6] = cc * m02 - sc * m12; sal[7] = sc * m02 + cc * m12; sal[8] = ca * cb;
+        }
+
+        // Base común de la esfera; Aurora solo aporta sombreadores, fases y uniformes.
+        // Sin WebGL, el constructor lanza: quien lo crea pone el sustituto.
+        class OrbeBase {
+            // Opciones: seVe() (falso = no se dibuja), ritmo(quieta) (fps que tocan ahora),
+            // antesDePintar(dt) (aquí se da el nivel de voz).
+            constructor(canvas, opciones) {
+                const op = opciones || {};
+                const gl = canvas.getContext('webgl', ORBE_ATRIBUTOS) || canvas.getContext('experimental-webgl', ORBE_ATRIBUTOS);
+                if (!gl) throw new Error('WebGL no está disponible');
+                this.canvas = canvas;
+                this.gl = gl;
+                this.seVe = op.seVe || function () { return !document.hidden; };
+                this.ritmo = op.ritmo || function (quieta) { return quieta ? 30 : 60; };
+                this.antesDePintar = op.antesDePintar || null;
+
+                this.estado = 'reposo';
+                this.w = [1, 0, 0, 0];          // peso de cada estado: la transición es esta mezcla
+                this.nivel = 0;                 // nivel de voz ya suavizado
+                this.voz = 0;                   // nivel × peso de «hablando»
+                this.oido = 0;                  // nivel × peso de «escuchando»
+                this.t = 0;                     // segundos de animación
+                this.giro = 0;                  // ángulo acumulado de giro
+                this.suave = 1;                 // amplitud de las deformaciones
+
+                this._nivelPedido = 0;
+                this._col = { a: new Float32Array(3), b: new Float32Array(3), c: new Float32Array(3) };
+                this._colPedido = { a: [0, 0, 0], b: [0, 0, 0], c: [0, 0, 0] };
+                this.setAccent(ORBE_ACENTO);
+                for (const n of ORBE_CANALES) this._col[n].set(this._colPedido[n]);
+                const R = this.constructor.RADIO;
+                this._enc = { x: 0, y: 0, r: R };
+                this._encPedido = { x: 0, y: 0, r: R };
+                this._claro = 0;
+                this._claroPedido = 0;
+                this._mira = [0, 0];
+                this._miraPedida = [0, 0];
+                this._rot = new Float32Array(9);
+                this._asp = [1, 1];
+                this._px = 0.01;
+                this._raf = 0;
+                this._ultimo = 0;
+                this._perdido = false;
+                this._muerto = false;
+                this._prog = null;
+                this._cuad = null;
+                this._oyentes = [];
+                this._tic = this._tic.bind(this);
+
+                try {
+                    this._montar();
+                } catch (e) {
+                    this._liberar();
+                    throw e;
+                }
+
+                // Con «reducir movimiento» del sistema: velocidad a un cuarto y deformaciones a
+                // menos de la mitad.
+                this._mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+                this._calma = !!(this._mq && this._mq.matches);
+                this.suave = this._calma ? 0.4 : 1;
+                if (this._mq && this._mq.addEventListener) {
+                    this._oir(this._mq, 'change', () => {
+                        this._calma = this._mq.matches;
+                        this.suave = this._calma ? 0.4 : 1;
+                    });
+                }
+                this._oir(window, 'pointermove', (e) => this._alMover(e), { passive: true });
+                // El navegador puede quitar el contexto WebGL (pestaña pesada, cambio de GPU).
+                // Al recuperarlo, rehacer el programa; si no, queda en negro.
+                this._oir(canvas, 'webglcontextlost', (e) => { e.preventDefault(); this._perdido = true; });
+                this._oir(canvas, 'webglcontextrestored', () => {
+                    try {
+                        this._montar();
+                        this._perdido = false;
+                        this.resize();
+                    } catch (e) { /* sigue perdido: no se pinta, y no se rompe nada */ }
+                });
+                if (window.ResizeObserver) {
+                    this._ro = new ResizeObserver(() => this.resize());
+                    this._ro.observe(canvas);
+                } else {
+                    this._oir(window, 'resize', () => this.resize());
+                }
+
+                this.resize();
+                this._raf = requestAnimationFrame(this._tic);
+            }
+
+            /* Interfaz */
+
+            setState(estado) {
+                const e = ORBE_ALIAS[estado] || estado;
+                if (ORBE_ESTADOS.indexOf(e) >= 0) this.estado = e;
+            }
+
+            // Nivel de voz, 0..1. Se suaviza dentro: sube rápido, baja algo más lento.
+            setLevel(v) {
+                const n = Number(v);
+                this._nivelPedido = n > 0 ? Math.min(1, n) : 0;
+            }
+
+            // Color, con transición. {a, b, c} en 0..255.
+            setAccent(acento) {
+                for (const n of ORBE_CANALES) {
+                    const c = acento[n] || ORBE_ACENTO[n];
+                    for (let j = 0; j < 3; j++) this._colPedido[n][j] = c[j] / 255;
+                }
+            }
+
+            // Fondo sobre el que se ve: `true` si es claro. Cambia con transición.
+            setFondoClaro(claro, inmediato) {
+                this._claroPedido = claro ? 1 : 0;
+                if (inmediato) this._claro = this._claroPedido;
+            }
+
+            // Dónde y cómo de grande se pinta dentro del canvas, en mitades del
+            // lado corto: (0, 0) es el centro.
+            setEncuadre(x, y, radio, inmediato) {
+                const p = this._encPedido;
+                p.x = x; p.y = y; p.r = radio;
+                if (inmediato) { this._enc.x = x; this._enc.y = y; this._enc.r = radio; }
+            }
+
+            resize() {
+                if (this._muerto) return;
+                const c = this.canvas;
+                const ancho = c.clientWidth, alto = c.clientHeight;
+                if (!(ancho >= 2) || !(alto >= 2)) return;
+                // Densidad con tope de 2 y presupuesto de píxeles:
+                // más resolución no se ve y sí cuesta.
+                let d = Math.min(window.devicePixelRatio || 1, 2);
+                const pixeles = ancho * alto * d * d;
+                if (pixeles > 2200000) d *= Math.sqrt(2200000 / pixeles);
+                const w = Math.max(2, Math.round(ancho * d));
+                const h = Math.max(2, Math.round(alto * d));
+                if (c.width !== w || c.height !== h) {
+                    c.width = w;
+                    c.height = h;
+                    // Cambiar el tamaño borra el lienzo: se repinta ya para que no parpadee.
+                    if (!this._perdido && this.seVe()) this._pintarTodo();
+                }
+            }
+
+            // El contexto se queda con el canvas: solo hay uno por canvas.
+            destroy() {
+                if (this._muerto) return;
+                this._muerto = true;
+                if (this._raf) cancelAnimationFrame(this._raf);
+                this._raf = 0;
+                if (this._ro) this._ro.disconnect();
+                for (const o of this._oyentes) {
+                    // Algunos navegadores antiguos no permiten soltar el oyente de «reducir
+                    // movimiento».
+                    if (o[0].removeEventListener) o[0].removeEventListener(o[1], o[2], o[3]);
+                }
+                this._oyentes = [];
+                this._liberar();
+                const gl = this.gl;
+                if (!gl.isContextLost()) {
+                    gl.disable(gl.SCISSOR_TEST);
+                    gl.clearColor(0, 0, 0, 0);
+                    gl.clear(gl.COLOR_BUFFER_BIT);
+                }
+            }
+
+            _oir(quien, que, como, opciones) {
+                quien.addEventListener(que, como, opciones);
+                this._oyentes.push([quien, que, como, opciones]);
+            }
+
+            _montar() {
+                const gl = this.gl;
+                gl.disable(gl.DEPTH_TEST);
+                gl.enable(gl.BLEND);
+                // Mezcla aditiva: el alfa de salida es el brillo (o el cuerpo de la esfera),
+                // así que se compone sobre la página sin recuadro.
+                gl.blendFunc(gl.ONE, gl.ONE);
+                this._cuad = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, this._cuad);
+                gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+                this._prog = orbeEnlazar(gl, ORBE_VS, this.constructor.FRAGMENTOS);
+            }
+
+            _liberar() {
+                const gl = this.gl;
+                if (!gl || gl.isContextLost()) return;
+                if (this._prog) gl.deleteProgram(this._prog.prog);
+                if (this._cuad) gl.deleteBuffer(this._cuad);
+                this._prog = null;
+                this._cuad = null;
+            }
+
+            _mezcla(reposo, escuchando, pensando, hablando) {
+                const w = this.w;
+                return w[0] * reposo + w[1] * escuchando + w[2] * pensando + w[3] * hablando;
+            }
+
+            _alMover(e) {
+                if (e.pointerType === 'touch') return;
+                const r = this.canvas.getBoundingClientRect();
+                const dx = e.clientX - (r.left + r.width / 2);
+                const dy = e.clientY - (r.top + r.height / 2);
+                const lejos = Math.max(1, Math.hypot(dx, dy) / 500);
+                this._miraPedida[0] = Math.max(-1, Math.min(1, dx / 500 / lejos));
+                this._miraPedida[1] = Math.max(-1, Math.min(1, dy / 500 / lejos));
+            }
+
+            _tic(ahora) {
+                if (this._muerto) return;
+                this._raf = requestAnimationFrame(this._tic);
+                // Al ocultarse se pone `_ultimo` a 0; así no hay salto al volver, porque el tiempo
+                // avanza por `dt`.
+                if (this._perdido || !this.seVe()) {
+                    this._ultimo = 0;
+                    return;
+                }
+                // El ritmo lo fija `ritmo()` de la esfera. `quieta` es reposo de verdad, con la
+                // transición terminada; durante un cambio va al ritmo vivo.
+                const quieta = this.estado === 'reposo' && this.w[0] > 0.985 && this.nivel < 0.02;
+                const ritmo = this.ritmo(quieta || this._calma);
+                // Margen de 2 ms: evita perder un fotograma entero si el temporizador
+                // llega medio milisegundo antes.
+                if (ritmo < 60 && this._ultimo && ahora - this._ultimo < (1000 / ritmo) - 2) return;
+                let dt = this._ultimo ? (ahora - this._ultimo) / 1000 : 1 / 60;
+                this._ultimo = ahora;
+                if (dt > 0.1) dt = 0.1;
+
+                if (this.antesDePintar) this.antesDePintar(dt);
+                this._avanzar(dt);
+                this._pintarTodo();
+            }
+
+            _avanzar(dt) {
+                const paso = dt * (this._calma ? 0.25 : 1);
+                this.t += paso;
+
+                // La transición entre estados es esta mezcla: nunca hay un corte.
+                const i = ORBE_ESTADOS.indexOf(this.estado);
+                const k = 1 - Math.exp(-dt * 3.6);
+                for (let j = 0; j < 4; j++) this.w[j] += ((j === i ? 1 : 0) - this.w[j]) * k;
+
+                const sube = this._nivelPedido > this.nivel;
+                this.nivel += (this._nivelPedido - this.nivel) * (1 - Math.exp(-dt * (sube ? 26 : 10)));
+                this.voz = this.nivel * this.w[3];
+                this.oido = this.nivel * this.w[1];
+
+                const kc = 1 - Math.exp(-dt * 4);
+                for (let n = 0; n < 3; n++) {
+                    const actual = this._col[ORBE_CANALES[n]], pedido = this._colPedido[ORBE_CANALES[n]];
+                    for (let j = 0; j < 3; j++) actual[j] += (pedido[j] - actual[j]) * kc;
+                }
+                this._claro += (this._claroPedido - this._claro) * kc;
+                const ke = 1 - Math.exp(-dt * 5);
+                this._enc.x += (this._encPedido.x - this._enc.x) * ke;
+                this._enc.y += (this._encPedido.y - this._enc.y) * ke;
+                this._enc.r += (this._encPedido.r - this._enc.r) * ke;
+                const km = 1 - Math.exp(-dt * 3);
+                this._mira[0] += (this._miraPedida[0] - this._mira[0]) * km;
+                this._mira[1] += (this._miraPedida[1] - this._mira[1]) * km;
+
+                this._ritmos(paso);
+            }
+
+            // Un fotograma. No reserva memoria: ni objetos ni cadenas nuevas.
+            _pintarTodo() {
+                const gl = this.gl, p = this._prog;
+                if (!p) return;
+                const W = this.canvas.width, H = this.canvas.height, m = Math.min(W, H);
+                gl.viewport(0, 0, W, H);
+                gl.disable(gl.SCISSOR_TEST);
+                gl.clearColor(0, 0, 0, 0);
+                gl.clear(gl.COLOR_BUFFER_BIT);
+
+                // Solo se pinta el recuadro donde la esfera deja algo de luz.
+                const e = this._enc;
+                const alcance = e.r * this.constructor.ALCANCE * m / 2;
+                const cx = W / 2 + e.x * m / 2, cy = H / 2 + e.y * m / 2;
+                const x0 = Math.max(0, Math.floor(cx - alcance)), x1 = Math.min(W, Math.ceil(cx + alcance));
+                const y0 = Math.max(0, Math.floor(cy - alcance)), y1 = Math.min(H, Math.ceil(cy + alcance));
+                if (x1 <= x0 || y1 <= y0) return;
+                gl.enable(gl.SCISSOR_TEST);
+                gl.scissor(x0, y0, x1 - x0, y1 - y0);
+
+                this._asp[0] = W / m;
+                this._asp[1] = H / m;
+                this._px = 2 / (m * e.r);                 // un píxel, medido en radios de la esfera
+                orbeRotacion(0.26 + this._mira[1] * 0.22, this.giro + this._mira[0] * 0.3, 0.05 * Math.sin(this.t * 0.21), this._rot);
+
+                const u = p.u, c = this._col;
+                gl.useProgram(p.prog);
+                gl.uniform2f(u.uAsp, this._asp[0], this._asp[1]);
+                gl.uniform2f(u.uCentro, e.x, e.y);
+                gl.uniform1f(u.uRadio, e.r);
+                gl.uniform1f(u.uPx, this._px);
+                gl.uniformMatrix3fv(u.uRot, false, this._rot);
+                gl.uniform3fv(u.uColA, c.a);
+                gl.uniform3fv(u.uColB, c.b);
+                gl.uniform3fv(u.uColC, c.c);
+                gl.uniform1f(u.uClaro, this._claro);
+                this._uniformes(gl, u);
+
+                gl.bindBuffer(gl.ARRAY_BUFFER, this._cuad);
+                gl.enableVertexAttribArray(p.aPos);
+                gl.vertexAttribPointer(p.aPos, 2, gl.FLOAT, false, 8, 0);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            }
+
+            _ritmos() {}
+            _uniformes() {}
+        }
+        OrbeBase.RADIO = 0.6;      // radio de la esfera, en mitades del lado corto del canvas
+        OrbeBase.ALCANCE = 1.7;    // hasta dónde llega su luz, en radios
+
+        class OrbeAurora extends OrbeBase {
+            // Las fases se acumulan (`+= dt * velocidad`) en vez de calcularse como
+            // tiempo × velocidad: al cambiar la velocidad, multiplicar daría un salto.
+            _ritmos(dt) {
+                const n = this.nivel;
+                this.giro += dt * this._mezcla(0.08, 0.05, 0.30, 0.12);
+                this.flujo = (this.flujo || 0) + dt * this._mezcla(0.22, 0.16, 0.95, 0.45 + 0.6 * n);
+                // La onda sale al hablar y entra al escuchar.
+                this.onda = (this.onda || 0) + dt * this._mezcla(0.5, -2.2, 1.2, 4.5);
+            }
+
+            _uniformes(gl, u) {
+                const s = this.suave;
+                gl.uniform1f(u.uResp, 1 + 0.012 * Math.sin(this.t * 0.9));
+                gl.uniform1f(u.uFlujo, this.flujo || 0);
+                gl.uniform1f(u.uOnda, this.onda || 0);
+                gl.uniform1f(u.uVoz, this.voz * s);
+                gl.uniform1f(u.uOido, this.oido * s);
+                gl.uniform1f(u.uEscucha, this.w[1]);
+                gl.uniform1f(u.uPensar, this.w[2]);
+                gl.uniform1f(u.uEnergia, this._mezcla(0.85, 0.70, 1.15, 0.90 + 0.7 * this.nivel));
+            }
+        }
+        OrbeAurora.FRAGMENTOS = ORBE_FS;
+        OrbeAurora.RADIO = 0.62;
+        OrbeAurora.ALCANCE = 1.72;
+
+        // Es `null` sin WebGL: queda la bola en CSS (`#loginOrbCanvas.orbe-sin-webgl`).
+        let orbe = null;
+        // Estados de la esfera: 'thinking' mientras se comprueba la clave,
+        // 'speaking' al entrar.
+        let accesoOcupado = null;
+        // Cursor en un campo y pulso de cada tecla.
+        let accesoEscribiendo = false;
+        let accesoPulso = 0;
+        let accesoReloj = 0;
+
+        function estadoDelAcceso() {
+            return accesoOcupado || (accesoEscribiendo ? 'listening' : 'idle');
+        }
+
+        function sincronizarOrbe() {
+            const estado = estadoDelAcceso();
+            if (orbe) { orbe.setState(estado); return; }
+            const lienzo = document.getElementById('loginOrbCanvas');
+            if (lienzo && lienzo.dataset) lienzo.dataset.estado = estado;
+        }
+
+        // Nivel de cada fotograma: el pulso de las teclas, que se apaga solo,
+        // o un vaivén durante el destello de entrada.
+        function nivelDelAcceso(dt) {
+            if (!orbe) return;
+            accesoReloj += dt;
+            accesoPulso *= Math.exp(-dt * 5);
+            orbe.setLevel(accesoOcupado === 'speaking'
+                ? 0.6 + 0.3 * Math.sin(accesoReloj * 11)
+                : accesoPulso);
+        }
+
+        (function iniciarOrbe() {
+            const lienzo = document.getElementById('loginOrbCanvas');
+            if (!lienzo) return;
+            try {
+                orbe = new OrbeAurora(lienzo, {
+                    // Si la protección de pestaña única sustituye la página, el lienzo deja
+                    // de estar en el documento.
+                    seVe: function () { return !document.hidden && lienzo.isConnected !== false; },
+                    antesDePintar: nivelDelAcceso
+                });
+            } catch (e) {
+                orbe = null;
+                window.__orbeSinWebGL = String((e && e.message) || e);
+                lienzo.classList.add('orbe-sin-webgl');
+            }
+            sincronizarOrbe();
+
+            ['username', 'password'].forEach(function (id) {
+                const campo = document.getElementById(id);
+                if (!campo) return;
+                campo.addEventListener('focus', function () { accesoEscribiendo = true; sincronizarOrbe(); });
+                campo.addEventListener('blur', function () { accesoEscribiendo = false; sincronizarOrbe(); });
+                campo.addEventListener('input', function () { accesoPulso = Math.min(1, accesoPulso + 0.55); });
+            });
+            // `autofocus` puede haber puesto ya el cursor antes de llegar aquí.
+            const activo = document.activeElement;
+            if (activo && (activo.id === 'username' || activo.id === 'password')) {
+                accesoEscribiendo = true;
+                sincronizarOrbe();
+            }
+        })();
+
+        // Sesión y formulario de acceso
+        function generarUUID() {
+            if (crypto.randomUUID) return crypto.randomUUID();
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const fromParam = urlParams.get('from');
+        const redirectParam = urlParams.get('redirect') || '';
+
+        const alertBanner = document.getElementById('alertBanner');
+        const alertText = document.getElementById('alertText');
+        const loginCard = document.getElementById('loginCard');
+
+        if (fromParam === 'logout') {
+            mostrarMensaje("Sesión finalizada correctamente. El acceso al panel ha sido bloqueado.", "info");
+        } else if (fromParam === 'session_expired') {
+            mostrarMensaje("Tu sesión anterior ha expirado. Por favor ingresa nuevamente.", "error");
+        }
+
+        function mostrarMensaje(msg, tipo = "error") {
+            alertBanner.className = 'banner-alert ' + tipo;
+            alertText.textContent = msg;
+            alertBanner.style.display = 'flex';
+        }
+
+        function ocultarMensaje() {
+            alertBanner.style.display = 'none';
+        }
+
+        (async function checkExistingAuth() {
+            const token = localStorage.getItem('atlas_token');
+            if (fromParam === 'logout') {
+                localStorage.removeItem('atlas_token');
+                return;
+            }
+            if (token) {
+                try {
+                    const res = await fetch('/api/auth/status', {
+                        headers: { 'Authorization': 'Bearer ' + token }
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.authenticated || !data.auth_required) {
+                            const sid = generarUUID();
+                            const dest = redirectParam && redirectParam !== '/login' ? redirectParam : `/chat/${sid}`;
+                            window.location.href = dest;
+                        }
+                    }
+                } catch(e) {}
+            }
+        })();
+
+        function togglePasswordVis() {
+            const passInput = document.getElementById('password');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+            } else {
+                passInput.type = 'password';
+            }
+            const boton = document.getElementById('togglePassword');
+            if (boton) {
+                const visible = passInput.type === 'text';
+                boton.setAttribute('aria-pressed', visible ? 'true' : 'false');
+                boton.setAttribute('aria-label', visible ? 'Ocultar la contraseña' : 'Mostrar la contraseña');
+            }
+        }
+
+        async function ejecutarLogin(e) {
+            e.preventDefault();
+            ocultarMensaje();
+
+            const userInput = document.getElementById('username');
+            const passInput = document.getElementById('password');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnSpinner = document.getElementById('btnSpinner');
+            const btnText = document.getElementById('btnText');
+
+            const username = userInput.value.trim();
+            const password = passInput.value.trim();
+
+            if (!username || !password) {
+                mostrarMensaje("Ingresa tu usuario y contraseña.");
+                return;
+            }
+
+            submitBtn.disabled = true;
+            btnSpinner.style.display = 'block';
+            btnText.textContent = "Verificando...";
+            accesoOcupado = 'thinking';
+            sincronizarOrbe();
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await res.json().catch(() => ({}));
+
+                if (res.ok && data.token) {
+                    localStorage.setItem('atlas_token', data.token);
+                    btnText.textContent = "Acceso Concedido";
+                    mostrarMensaje("Acceso autorizado. Conectando a Atlas...", "info");
+                    accesoOcupado = 'speaking';
+                    sincronizarOrbe();
+
+                    setTimeout(() => {
+                        const sid = generarUUID();
+                        let destino = redirectParam && redirectParam !== '/login' ? redirectParam : `/chat/${sid}`;
+                        window.location.href = destino;
+                    }, 350);
+                } else {
+                    // El mensaje lo devuelve el servidor (`data.detail`): credenciales incorrectas
+                    // o bloqueo por intentos con el tiempo que indique.
+                    const errorMsg = data.detail || "Credenciales incorrectas.";
+                    mostrarMensaje(errorMsg, "error");
+
+                    loginCard.classList.remove('shake');
+                    void loginCard.offsetWidth;
+                    loginCard.classList.add('shake');
+
+                    passInput.value = '';
+                    passInput.focus();
+                }
+            } catch(err) {
+                mostrarMensaje("No se pudo contactar al servidor Atlas. Comprueba tu conexión.", "error");
+            } finally {
+                submitBtn.disabled = false;
+                btnSpinner.style.display = 'none';
+                if (btnText.textContent !== "Acceso Concedido") {
+                    btnText.textContent = "Entrar";
+                    // Si no se entra, la esfera vuelve a su estado anterior.
+                    accesoOcupado = null;
+                    sincronizarOrbe();
+                }
+            }
+        }
+
+        // Autofill y color-scheme
+        function purgarAutofillBlanco() {
+            ['username', 'password'].forEach(function(id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.style.colorScheme = 'dark';
+                // Si el navegador inyectó valores autocompletados
+                if (el.value) {
+                    el.style.webkitTextFillColor = '#f8fafc';
+                    el.style.backgroundColor = 'transparent';
+                }
+            });
+        }
+        window.addEventListener('DOMContentLoaded', purgarAutofillBlanco);
+        window.addEventListener('load', purgarAutofillBlanco);
+        setTimeout(purgarAutofillBlanco, 100);
+        // Instancia única: simula una caída (ERR_CONNECTION_REFUSED) si hay otra pestaña activa.
+        function comprobarSesionPreviaYSimularCaida() {
+            const masterId = localStorage.getItem('atlas_active_master_tab_id');
+            const masterTime = parseInt(localStorage.getItem('atlas_active_master_tab_time') || '0', 10);
+            if (masterId && (Date.now() - masterTime < 3500)) {
+                const host = window.location.host || 'localhost';
+                document.title = host;
+                try {
+                    document.querySelectorAll("link[rel*='icon']").forEach(el => el.remove());
+                } catch(e) {}
+
+                document.documentElement.innerHTML = `
+                <head>
+                    <meta charset="utf-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>${host}</title>
+                    <style>
+                        :root {
+                            --bg: #ffffff;
+                            --text: #333333;
+                            --h: #202124;
+                            --sub: #5f6368;
+                            --btn-bg: #1a73e8;
+                            --btn-color: #ffffff;
+                            --icon-color: #5f6368;
+                        }
+                        @media (prefers-color-scheme: dark) {
+                            :root {
+                                --bg: #202124;
+                                --text: #bdc1c6;
+                                --h: #e8eaed;
+                                --sub: #9aa0a6;
+                                --btn-bg: #8ab4f8;
+                                --btn-color: #202124;
+                                --icon-color: #9aa0a6;
+                            }
+                        }
+                        * { box-sizing: border-box; }
+                        body {
+                            background: var(--bg);
+                            color: var(--text);
+                            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                            font-size: 14px;
+                            line-height: 1.5;
+                            margin: 0;
+                            padding: 0;
+                            display: flex;
+                            justify-content: center;
+                            min-height: 100vh;
+                            user-select: text;
+                        }
+                        .frame {
+                            max-width: 600px;
+                            width: 100%;
+                            margin-top: 14vh;
+                            padding: 0 24px;
+                        }
+                        .icon {
+                            width: 72px;
+                            height: 72px;
+                            margin-bottom: 22px;
+                            fill: var(--icon-color);
+                        }
+                        h1 {
+                            font-size: 24px;
+                            font-weight: 500;
+                            color: var(--h);
+                            margin: 0 0 16px;
+                            line-height: 1.25;
+                        }
+                        p {
+                            margin: 0 0 16px;
+                            color: var(--sub);
+                        }
+                        ul {
+                            margin: 0 0 24px;
+                            padding-left: 20px;
+                            color: var(--sub);
+                        }
+                        li {
+                            margin-bottom: 6px;
+                        }
+                        .err {
+                            font-size: 11px;
+                            color: var(--sub);
+                            margin-bottom: 28px;
+                            letter-spacing: 0.3px;
+                        }
+                        .btn {
+                            display: inline-block;
+                            background: var(--btn-bg);
+                            color: var(--btn-color);
+                            border: none;
+                            border-radius: 4px;
+                            font-size: 13px;
+                            font-weight: 500;
+                            padding: 8px 18px;
+                            cursor: pointer;
+                            font-family: inherit;
+                            outline: none;
+                        }
+                        .btn:hover {
+                            opacity: 0.92;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="frame">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4 0-2.05 1.53-3.76 3.56-3.97l1.07-.11.5-.95C8.08 7.14 9.94 6 12 6c2.62 0 4.88 1.86 5.39 4.43l.3 1.5 1.53.11c1.56.1 2.78 1.41 2.78 2.96 0 1.65-1.35 3-3 3z"/>
+                        </svg>
+                        <h1>No se puede acceder a este sitio web</h1>
+                        <p><strong>${host}</strong> rechazó la conexión.</p>
+                        <p>Prueba lo siguiente:</p>
+                        <ul>
+                            <li>Comprobar la conexión</li>
+                            <li>Comprobar el proxy y el cortafuegos</li>
+                        </ul>
+                        <div class="err">ERR_CONNECTION_REFUSED</div>
+                        <button class="btn" onclick="location.reload()">Volver a cargar</button>
+                    </div>
+                </body>
+                `;
+            }
+        }
+        comprobarSesionPreviaYSimularCaida();
+    </script>
+</body>
+</html>
