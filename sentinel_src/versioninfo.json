@@ -1,0 +1,24 @@
+{
+  "FixedFileInfo": {
+    "FileVersion": {"Major": 1, "Minor": 0, "Patch": 0, "Build": 0},
+    "ProductVersion": {"Major": 1, "Minor": 0, "Patch": 0, "Build": 0},
+    "FileFlagsMask": "3f",
+    "FileFlags": "00",
+    "FileOS": "040004",
+    "FileType": "01",
+    "FileSubType": "00"
+  },
+  "StringFileInfo": {
+    "CompanyName": "Sharith Javier Manjarrez Pacheco",
+    "FileDescription": "ATLAS - Agente de nodo (control del equipo por el asistente)",
+    "FileVersion": "1.0.0.0",
+    "InternalName": "atlas-sentinel",
+    "LegalCopyright": "© 2026 Sharith Javier Manjarrez Pacheco",
+    "OriginalFilename": "atlas-sentinel.exe",
+    "ProductName": "ATLAS Sentinel",
+    "ProductVersion": "1.0.0.0"
+  },
+  "VarFileInfo": {
+    "Translation": {"LangID": "0409", "CharsetID": "04B0"}
+  }
+}
