@@ -153,8 +153,8 @@ sin tocar código. **No pagas modelo de programador para decir "buenos días".**
 Y si un proveedor se satura, releva a otro de los que ya tienes configurados y te lo dice.
 
 Entre los proveedores hay uno propio: un proxy local que habla la API de OpenAI y contesta con
-las cuentas de Google que tú vincules. También existe suelto, para usarlo en otros proyectos:
-**[Gravity Bridge](https://github.com/sharith45/gravity-bridge)**.
+las cuentas de Google que tú vincules desde el panel. Viene dentro de Atlas, en
+`modulos/antigravity_bridge/`: arranca solo cuando algún rol lo usa, y Atlas lo repone si se cae.
 
 <p align="center">
   <img src="docs/img/panel_modelos.png" alt="Ajustes, Modelos: cada rol con su proveedor, su modelo, su razonamiento y su contexto" width="820">
@@ -387,17 +387,19 @@ está en [Decide en milisegundos](#decide-en-milisegundos).
 | `os_agent/` | El Agente de Sistema: su orquestador, sus herramientas, los permisos y el perímetro |
 | `browser/` | El navegador (Playwright): comandos, vigilantes, el indicador dentro de la página y, en `search/`, la búsqueda rápida |
 | `escritorio/` | El Agente de Escritorio: ventanas, accesibilidad (con agent-desktop como motor), Office por dentro y el canal para apps Chromium |
-| `modulos/whatsapp/` | El Agente de Contactos, las llamadas y las notas de voz. En `servidor/`, el motor en Go; en `pruebas/`, los bancos |
+| `modulos/whatsapp/` | El Agente de Contactos, las llamadas y las notas de voz. En `servidor/`, el motor en Go |
 | `modulos/antigravity_bridge/` | El proxy de modelos propio: un servidor local compatible con OpenAI que usa tus cuentas de Google |
 | `herramientas/` | Los generadores de Word, Excel, PowerPoint, PDF y proyectos |
 | `prompts/` | Las instrucciones de cada agente, en Markdown, y las habilidades |
 | `agentes/` | Las fichas de los siete agentes de plantilla: auditor, centinela, explorador, investigador, programador, redactor y verificador |
 | `web/` | El panel y la pantalla de acceso (`panel.html`, `login.html`) |
 | `sentinel_src/` | El código en Go del Atlas Sentinel, el conector de tu PC |
-| `compilador/` | Lo necesario para empaquetar Atlas como ejecutable de Windows |
 | `docs/` | Las capturas, el video y las animaciones de este documento |
 
 Lenguajes: Python (el núcleo), Go (el motor de WhatsApp y el conector) y HTML/JS (el panel).
+
+El empaquetado del ejecutable de Windows no va en el repositorio: el `.exe` ya compilado está
+en [releases](../../releases/latest).
 
 ---
 
@@ -588,7 +590,6 @@ Atlas se apoya en el trabajo de otras personas. Estas son las piezas principales
 | **[Playwright](https://playwright.dev)** | Microsoft | El navegador que Atlas maneja |
 | **[Silero VAD](https://github.com/snakers4/silero-vad)** | Silero | Distinguir una voz de un ruido antes de escuchar |
 | **[Model Context Protocol](https://modelcontextprotocol.io)** | Anthropic | Conectar herramientas externas como servidores MCP |
-| **[Gravity Bridge](https://github.com/sharith45/gravity-bridge)** | El autor de Atlas | El proxy de modelos, publicado también por separado |
 
 ---
 
@@ -599,19 +600,6 @@ cosas que fallen.
 
 **Por dónde empezar a leer.** `atlas.py` y `core/conversational_loop.py` para el cerebro;
 `prompts/` para ver cómo decide cada agente; `modulos/whatsapp/README.md` para WhatsApp y las llamadas.
-
-**Las pruebas se llaman «bancos»** y se lanzan como módulos:
-
-```bash
-python -m modulos.whatsapp.pruebas.todos          # todos, uno detrás de otro
-python -m modulos.whatsapp.pruebas.canal          # quién manda por el canal con el motor
-python -m modulos.whatsapp.pruebas.llamada        # el contestador entero, sin que nadie llame
-python -m modulos.whatsapp.pruebas.conversacion   # qué se le manda al modelo en un chat
-```
-
-Casi ninguno se conecta a WhatsApp: el motor es de mentira y los datos van a una carpeta
-temporal. Una regla de la casa: **un banco en verde no prueba nada por sí solo.** Antes de
-creerte uno, míralo en rojo con el fallo metido a mano.
 
 **Si encuentras un error**, abre un [issue](../../issues) contando qué hacías, qué esperabas y
 qué pasó. Si sale un mensaje de error, pégalo.
