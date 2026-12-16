@@ -1,0 +1,10 @@
+# `go build ./...` deja aqui un .exe del paquete `atlas`, y un binario viejo
+# es peor que ninguno: ATLAS puede lanzarlo y correr codigo de la vispera sin
+# decir nada. Para comprobar que compila, `go vet ./...` no deja nada.
+#
+# OJO: NO poner `atlas` a secas. `atlas/` es la carpeta del FUENTE, y con esa
+# linea git se tragaria el modulo entero.
+*.exe
+
+# La sesion, el registro y el QR: son datos del usuario, no del proyecto.
+datos/
