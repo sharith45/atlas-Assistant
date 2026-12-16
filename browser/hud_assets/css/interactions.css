@@ -1,0 +1,52 @@
+.atlas-click-ripple {
+    position: absolute;
+    border-radius: 50%;
+    border: 2.5px solid var(--ag-orange);
+    box-shadow: 0 0 20px var(--ag-orange), inset 0 0 10px var(--ag-orange);
+    animation: atlas-ripple 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+.atlas-type-fx {
+    position: absolute;
+    color: var(--ag-purple);
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 0 0 8px var(--ag-purple);
+    animation: atlas-float-up 0.8s ease-out forwards;
+    pointer-events: none;
+    z-index: 2147483647;
+}
+
+.atlas-focus-outline {
+    outline: none !important;
+    outline-offset: 0 !important;
+    box-shadow: none !important;
+    transition: none !important;
+}
+
+@keyframes atlas-ripple {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 1;
+    }
+    100% {
+        width: 180px;
+        height: 180px;
+        opacity: 0;
+    }
+}
+
+@keyframes atlas-float-up {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-35px) scale(1.6);
+        opacity: 0;
+    }
+}

@@ -1,0 +1,185 @@
+:root {
+    --ag-purple: #7B2FFF;
+    --ag-cyan: #00FFFF;
+    --ag-neon-cyan: #00FFFF;
+    --ag-orange: #FF6B35;
+    --ag-green: #00E676;
+    --ag-dark-bg: rgba(10, 6, 21, 0.85);
+    --ag-border: rgba(123, 47, 255, 0.4);
+    --ag-font: 'Outfit', 'Inter', 'Segoe UI', sans-serif;
+    /* Colores del aura, iguales a los del overlay de escritorio (browser/overlay.py). */
+    --atlas-violeta: 139, 92, 246;
+    --atlas-violeta-pico: 192, 132, 252;
+    --atlas-cian: 0, 255, 255;
+    --atlas-mono: 'Cascadia Mono', 'Consolas', 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
+}
+
+#atlas-cgi-container ::selection, #atlas-thought-box ::selection {
+    background: rgba(123, 47, 255, 0.4) !important;
+    color: #fff !important;
+    text-shadow: 0 0 5px #7B2FFF !important;
+}
+
+#atlas-cgi-container {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: none !important;
+    z-index: 2147483647 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+/*
+ * Resplandor interior sin borde; solo anima opacidad y transform, que compone la GPU.
+ * Ciclo de 4,4 s, igual que en overlay.py.
+ */
+#atlas-cgi-container .atlas-aura {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+#atlas-cgi-container[data-atlas-activo="1"] .atlas-aura {
+    opacity: 1;
+}
+
+/*
+ * Dos capas de resplandor en el borde, difusas (70 y 140 px), en contrafase:
+ * su suma respira. Solo se anima la opacidad.
+ */
+#atlas-cgi-container .atlas-aura-reposo,
+#atlas-cgi-container .atlas-aura-pico {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    pointer-events: none;
+    will-change: opacity;
+}
+#atlas-cgi-container .atlas-aura-reposo {
+    box-shadow: inset 0 0 70px 6px rgba(var(--atlas-violeta), 0.45);
+    animation: atlas-respira-reposo 4.4s ease-in-out infinite;
+}
+#atlas-cgi-container .atlas-aura-pico {
+    box-shadow: inset 0 0 140px 16px rgba(var(--atlas-violeta-pico), 0.75);
+    animation: atlas-respira-pico 4.4s ease-in-out infinite;
+}
+@keyframes atlas-respira-reposo {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.25; }
+    100% { opacity: 1; }
+}
+@keyframes atlas-respira-pico {
+    0%   { opacity: 0; }
+    50%  { opacity: 1; }
+    100% { opacity: 0.35; }
+}
+
+/*
+ * Tarjeta de pensamiento del overlay: dial, texto tecleado y osciloscopio.
+ * Solo se ve con pensamiento activo y un modelo que razona.
+ */
+#atlas-cgi-container .atlas-pensamiento {
+    position: absolute;
+    top: 48px;
+    right: 18px;
+    width: 345px;
+    height: 200px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: rgba(8, 3, 18, 0.95);
+    border: 1px solid rgba(var(--atlas-violeta), 0.55);
+    box-shadow: 0 0 18px rgba(var(--atlas-violeta), 0.25);
+    color: rgb(230, 215, 255);
+    font: 11px/1.45 var(--atlas-mono);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+    overflow: hidden;
+}
+#atlas-cgi-container[data-atlas-pensando="1"] .atlas-pensamiento {
+    opacity: 1;
+    transform: translateY(0);
+}
+#atlas-cgi-container .atlas-pensamiento-cabecera {
+    height: 32px;
+    box-sizing: border-box;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(var(--atlas-violeta), 0.10);
+    border-bottom: 1px solid rgba(var(--atlas-violeta), 0.45);
+    color: rgb(var(--atlas-cian));
+    font-weight: bold;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+}
+#atlas-cgi-container .atlas-pensamiento-estado {
+    font-weight: normal;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    opacity: 0.75;
+    margin-left: auto;
+    margin-right: 10px;
+    text-transform: lowercase;
+}
+#atlas-cgi-container .atlas-dial {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--atlas-cian), 0.12);
+    border-top-color: rgba(var(--atlas-cian), 0.85);
+    animation: atlas-gira 1.1s linear infinite;
+    flex: none;
+}
+@keyframes atlas-gira { to { transform: rotate(360deg); } }
+
+/*
+ * Anclado abajo y recortado por arriba.
+ * No se lee scrollHeight: forzaría un cálculo de layout por cada letra.
+ */
+#atlas-cgi-container .atlas-pensamiento-texto {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 42px;
+    bottom: 50px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+#atlas-cgi-container .atlas-pensamiento-lineas {
+    flex: none;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+#atlas-cgi-container .atlas-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1em;
+    vertical-align: -0.15em;
+    background: rgb(230, 215, 255);
+    margin-left: 1px;
+    animation: atlas-parpadea 1s steps(1) infinite;
+}
+@keyframes atlas-parpadea { 50% { opacity: 0; } }
+
+#atlas-cgi-container .atlas-onda {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 8px;
+    height: 32px;
+    width: calc(100% - 28px);
+}
